@@ -1,1288 +1,165 @@
-<!DOCTYPE html>
-
-
-<meta name="description" content="Consultor GIS y Especialista en Catastro. Desarrollo de soluciones ArcGIS y Open Source (GeoServer, PostGIS, MapStore), visores Web GIS, dashboards y automatización." />
-<title>Josue Chiara | Consultor GIS</title>
-
+<!doctype html>
 <html lang="es">
-    <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Josue Alexander Chiara Linares · Desarrollo GIS, WebGIS e integración geoespacial.">
+<meta name="theme-color" content="#0e1a2c">
+<title>Josue Alexander Chiara Linares · GIS</title>
+<style>
+:root{--bg:#0e1a2c;--bg2:#111f33;--panel:#14263c;--panel2:#172b42;--text:#f0f4f8;--soft:#c4d0dd;--muted:#9aaabd;--line:#283e56;--cyan:#37c6ce;--cyan2:#65d5d8;--gold:#f4c15e;--max:1220px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,Manrope,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.skip{position:absolute;top:-100px;left:15px;z-index:99;background:white;color:#111;padding:10px}.skip:focus{top:10px}
+header{position:fixed;z-index:40;inset:0 0 auto;height:70px;background:rgba(14,26,44,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}.nav{height:100%;width:min(1280px,calc(100% - 48px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:780;font-size:13px;white-space:nowrap}.logo{width:29px;height:29px;border:1px solid #3b6175;border-radius:8px;display:grid;place-items:center;color:var(--cyan);font-size:9px;font-weight:900}.links{display:flex;align-items:center;gap:20px}.links a{font-size:10px;color:#becbda;text-decoration:none;transition:color .2s}.links a:hover{color:var(--cyan)}.nav-right{display:flex;align-items:center;gap:8px}.nav-contact{font-size:9px;font-weight:800;padding:7px 10px;border-radius:7px;background:var(--cyan);color:#071b23;text-decoration:none}.theme-btn,.menu-btn{width:34px;height:34px;border:1px solid #455e78;border-radius:8px;background:transparent;color:#eff4f8;font-size:14px;cursor:pointer}.menu-btn{display:none}
+.rail{position:fixed;z-index:10;top:102px;bottom:34px;left:max(24px,calc((100vw - var(--max))/2 - 24px));width:1px;background:#284056}.rail:before{content:"";position:absolute;top:0;left:-6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid var(--gold)}.rail-fill{display:block;width:2px;height:0;background:var(--cyan);transition:height .1s}
+.hero{padding:190px 0 48px;min-height:870px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 74% 46%,rgba(52,150,174,.13),transparent 38%),linear-gradient(130deg,#0e1a2c,#101f34)}.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(101,156,182,.08) .7px,transparent .7px);background-size:19px 19px;mask-image:linear-gradient(90deg,transparent 18%,black 100%)}.hero-top{position:relative;display:grid;grid-template-columns:1.03fr .97fr;gap:60px;align-items:center;max-width:1120px;margin:0 auto}.hero-name{font-size:clamp(65px,7.1vw,103px);line-height:.9;letter-spacing:-.075em;font-weight:790;margin:0}.hero-name span{display:block}.hero-right{padding-top:3px}.role{font-size:clamp(24px,2.4vw,34px);line-height:1.15;letter-spacing:-.04em;color:var(--cyan);font-weight:700;margin:0 0 18px;max-width:530px}.stackline{font-size:14px;color:#bcc9d5;max-width:525px;line-height:1.9}.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px;font-size:12px;color:#edf2f6}.meta-location{display:flex;align-items:center;gap:8px}.pin{font-size:16px;color:#a9b8c8}.meta-sep{color:#657c94}.meta-note{display:flex;align-items:center;gap:7px}.gold-dot{height:9px;width:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(244,193,94,.45)}.actions{display:flex;align-items:center;gap:9px;margin-top:27px}.btn{display:inline-flex;align-items:center;gap:9px;justify-content:center;text-decoration:none;font-size:11px;font-weight:780;padding:11px 15px;border-radius:8px;border:1px solid #48627b;color:#f1f5f7;transition:.2s}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#061b23}.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}.linkedin-btn{height:42px;width:42px;padding:0;display:grid;place-items:center;font-size:15px;font-weight:900}
 
-  <title>Josue Chiara | Consultor GIS</title>
-  <meta name="description" content="Consultor GIS y Especialista en Catastro Urbano. Desarrollo de soluciones ArcGIS y Open Source (GeoServer, PostGIS, MapStore), visores Web GIS, dashboards y automatización." />
-  <meta name="author" content="Josue Alexander Chiara Linares" />
 
-  <!-- Favicon-->
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+.pipeline-wrap{position:relative;max-width:1120px;margin:60px auto 0}.pipeline{position:relative;border:1px solid #2a405b;border-radius:16px;overflow:hidden;background:#14263c;box-shadow:0 18px 60px rgba(0,0,0,.15);padding:30px 24px 24px}.pipeline:before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(81,144,175,.14) .75px,transparent .75px);background-size:18px 18px;pointer-events:none}.stage-labels,.flow{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 24px 1fr 24px 1fr 24px 1fr 24px 1.12fr;gap:7px;align-items:center}.stage-labels{margin-bottom:12px}.stage-labels span{font-size:10px;color:#c7d2df;text-align:center;font-weight:620;padding-bottom:6px;border-bottom:1px solid #60758d}.stage-labels span:nth-child(1){grid-column:1}.stage-labels span:nth-child(2){grid-column:3}.stage-labels span:nth-child(3){grid-column:5}.stage-labels span:nth-child(4){grid-column:7}.stage-labels span:nth-child(5){grid-column:9}.sources{display:grid;gap:7px}.node{border:1px solid #526b85;border-radius:8px;background:#172c45;min-height:50px;padding:8px 9px;display:flex;align-items:center;gap:10px}.node-icon{width:22px;height:22px;border-radius:6px;border:1px solid #5d7892;display:grid;place-items:center;color:#d9e2ec;font-size:10px;flex:none}.node b{font-size:10px;line-height:1.2}.node small{display:block;color:#97acc0;font-size:8px;margin-top:3px}.node.accent{border:1.5px solid var(--cyan);box-shadow:0 0 25px rgba(55,198,206,.08)}.node.accent .node-icon{border-color:var(--cyan);color:var(--cyan)}.flow-arrow{color:var(--cyan);font-size:19px;text-align:center}.decision{display:flex;align-items:center;gap:9px;color:#b5c4d2;font-size:10px}.decision-ring{width:29px;height:29px;border:5px solid var(--gold);border-radius:50%;box-shadow:0 0 18px rgba(244,193,94,.12);flex:none}.pipeline-note{position:relative;z-index:1;color:#7f95aa;font-size:8px;text-align:right;margin-top:15px}
+.section{padding:84px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:32px}.kicker{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--cyan);font-weight:840}.section-title{font-size:clamp(30px,3.6vw,43px);line-height:1.08;letter-spacing:-.05em;margin:8px 0 0}.section-intro{font-size:11px;color:var(--muted);max-width:440px;margin:0;line-height:1.75}.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px}.about-copy{font-size:12px;line-height:1.9;color:#b3c0cd;margin:0}.about-copy strong{color:#f0f4f7;font-weight:650}.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;border-top:1px solid var(--line)}.fact{padding:11px 0;border-bottom:1px solid var(--line)}.fact small{display:block;color:#899eb2;font-size:8px}.fact b{display:block;font-size:10px;color:#e5edf4;margin-top:3px;font-weight:650}
 
-  <!-- Font Awesome icons (free version)-->
-  <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
 
-  <!-- Core theme CSS (includes Bootstrap)-->
-  <link href="css/styles.css" rel="stylesheet" />
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:27px;border-block:1px solid var(--line)}.value{padding:17px 22px 18px 0}.value+.value{border-left:1px solid var(--line);padding-left:22px}.value .num{font-size:8px;letter-spacing:.12em;color:#62d0d0;font-weight:820}.value h3{font-size:13px;margin:8px 0 4px}.value p{font-size:9px;color:#9eafc1;margin:0;line-height:1.55}
+.projects{background:#101c2e;border-block:1px solid rgba(255,255,255,.045)}.project-list{display:grid;gap:14px}.project{display:grid;grid-template-columns:1fr 365px;border:1px solid #2b415b;border-radius:12px;overflow:hidden;background:linear-gradient(110deg,#14263b,#111f32)}.project:nth-child(even){grid-template-columns:365px 1fr}.project:nth-child(even) .project-art{order:0;border-left:0;border-right:1px solid #2a4059}.project:nth-child(even) .project-body{order:1}.project-body{padding:21px 23px}.project-label{font-size:8px;letter-spacing:.11em;color:#60d1ca;font-weight:830;text-transform:uppercase}.project h3{font-size:19px;line-height:1.18;letter-spacing:-.03em;margin:8px 0 6px}.project-sub{font-size:9px;color:#d2dce6;margin:0 0 8px}.project-body>p{font-size:10px;color:#aab8c7;margin:0;line-height:1.65}.project-body ul{margin:11px 0 0;padding-left:14px;display:grid;gap:4px;color:#c2ceda}.project-body li{font-size:8.5px;line-height:1.5}.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}.tags span{border:1px solid #344d68;border-radius:4px;padding:3px 6px;color:#b8c7d4;font-size:7px}
+.project-art{position:relative;display:grid;place-items:center;min-height:230px;padding:18px;border-left:1px solid #2a4059;background:radial-gradient(ellipse at 50% 50%,rgba(52,153,175,.12),transparent 66%),#0f1c2d;overflow:hidden}.project-art:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(92,155,181,.17) .7px,transparent .7px);background-size:17px 17px}.project-art svg{position:relative;z-index:1;width:100%;height:auto;max-width:345px}.art-caption{position:absolute;right:9px;bottom:6px;color:#7d91a6;font-size:6px;letter-spacing:.08em;text-transform:uppercase;z-index:2}
+.archive{margin-top:22px;padding:14px 16px;border:1px solid #2b415b;border-radius:9px;background:#13243a}.archive h3{font-size:10px;margin:0 0 9px}.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.archive-item{border-left:1px solid #51bdbe;padding:2px 0 2px 9px}.archive-item b{display:block;font-size:8px;color:#e2eaf0}.archive-item span{font-size:7px;color:#9bafbf}
 
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+
+.experience-list{border-top:1px solid var(--line)}.exp{display:grid;grid-template-columns:150px 250px 1fr;gap:17px;padding:15px 0;border-bottom:1px solid var(--line)}.exp-date{font-size:8px;color:#8fa4b8}.exp-company{font-size:9px;font-weight:760;color:#e5edf3}.exp-title{font-size:8px;color:#61cecb;margin-top:2px}.exp ul{margin:0;padding-left:13px;display:grid;gap:3px;color:#aab9c7}.exp li{font-size:8px;line-height:1.48}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.filter{background:transparent;border:1px solid #344b64;color:#aebdcb;border-radius:6px;font-size:8px;padding:6px 9px;cursor:pointer}.filter.active,.filter:hover{background:#163744;border-color:#35aeb5;color:#7adbe0}.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.tech-group{border:1px solid #2b415a;background:#13243a;border-radius:8px;padding:13px}.tech-group[hidden]{display:none}.tech-group h3{font-size:9px;margin:0 0 8px}.tech-tags{display:flex;flex-wrap:wrap;gap:5px}.tech-tags span{border:1px solid #344b64;color:#b1c0cd;font-size:7px;border-radius:4px;padding:4px 6px}
+.skills{background:#101c2e;border-block:1px solid rgba(255,255,255,.04)}.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.skill{border:1px solid #2b415b;background:#14263b;border-radius:8px;padding:13px}.skill h3{font-size:9px;margin:0 0 5px}.skill p{font-size:8px;color:#a0b1bf;margin:0;line-height:1.55}
+.education-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:9px}.edu{border:1px solid #2b415a;border-radius:8px;background:#13243a;padding:14px;display:flex;gap:11px}.edu-year{min-width:32px;color:#64d0d0;font-size:8px;font-weight:850}.edu h3{font-size:9px;margin:0 0 3px}.edu p{font-size:8px;color:#9fadb9;margin:0}.cert-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.cert-list span{font-size:7px;color:#abb9c5;border:1px solid #304760;border-radius:4px;padding:4px 6px}
+.contact{padding:58px 0;background:linear-gradient(110deg,#142b42,#112239);border-top:1px solid #2b435a}.contact-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.contact h2{font-size:31px}.contact p{font-size:9px;color:#9fb0bf;margin:5px 0 0}.contact-actions{display:flex;gap:7px;flex-wrap:wrap}.footer{border-top:1px solid #293e54;color:#7f93a7;font-size:7px;padding:15px 0}.footer-row{display:flex;justify-content:space-between;gap:10px}.footer-row b{color:#c4d0da}
+
+
+[data-theme="light"]{color-scheme:light;--bg:#f5f7f7;--text:#14232d;--muted:#5a6d7c;--line:#d5dee5}[data-theme="light"] body{background:#f5f7f7;color:#14232d}[data-theme="light"] header{background:rgba(247,249,250,.93);border-color:#dce3e8}[data-theme="light"] .links a,[data-theme="light"] .brand{color:#334959}[data-theme="light"] .hero{background:radial-gradient(ellipse at 75% 42%,rgba(57,176,190,.12),transparent 38%),linear-gradient(130deg,#f5f7f7,#eaf1f4)}[data-theme="light"] .hero-name,[data-theme="light"] .section-title{color:#14232d}[data-theme="light"] .hero-name span,[data-theme="light"] .hero-copy,[data-theme="light"] .hero-meta{color:#526779}[data-theme="light"] .pipeline,[data-theme="light"] .project,[data-theme="light"] .tech-group,[data-theme="light"] .skill,[data-theme="light"] .edu,.value-grid{background:#fff;border-color:#d4dfe6}[data-theme="light"] .node,[data-theme="light"] .project-art{background:#f0f5f7;border-color:#d4dfe6}[data-theme="light"] .node b,[data-theme="light"] .project h3,[data-theme="light"] .value h3,[data-theme="light"] .skill h3,[data-theme="light"] .edu h3{color:#172832}[data-theme="light"] .node small,[data-theme="light"] .project-body>p,[data-theme="light"] .project-body li,[data-theme="light"] .value p,[data-theme="light"] .skill p{color:#536a78}[data-theme="light"] .projects,[data-theme="light"] .skills{background:#eaf0f2}[data-theme="light"] .archive{background:#f1f5f6;border-color:#d4dfe6}[data-theme="light"] .archive-item b{color:#1c303d}[data-theme="light"] .archive-item span,[data-theme="light"] .exp li{color:#526879}[data-theme="light"] .tags span,[data-theme="light"] .tech-tags span,[data-theme="light"] .cert-list span{color:#4c6170;border-color:#d2dde3}[data-theme="light"] .contact{background:#e0eff0}[data-theme="light"] .contact p{color:#526a75}
+@media(max-width:980px){.hero-top{grid-template-columns:1fr .95fr;gap:32px}.hero-name{font-size:clamp(60px,7.2vw,86px)}.project,.project:nth-child(even){grid-template-columns:1fr 300px}.project:nth-child(even) .project-art{order:0;border-right:0;border-left:1px solid #2a4059}.project:nth-child(even) .project-body{order:0}.exp{grid-template-columns:120px 205px 1fr;gap:12px}}
+
+
+@media(max-width:730px){.wrap,.nav{width:calc(100% - 36px)}header{height:62px}.menu-btn{display:block}.links{display:none;position:absolute;top:62px;left:0;right:0;background:#101e31;border-bottom:1px solid #30475e;padding:17px 22px;flex-direction:column;align-items:flex-start;gap:12px}.links.open{display:flex}.nav-contact{display:none}.rail{display:none}.hero{padding:110px 0 40px;min-height:0}.hero-top{grid-template-columns:1fr;gap:23px}.hero-name{font-size:clamp(56px,13vw,79px)}.role{font-size:23px}.hero-stack{font-size:12px}.pipeline-wrap{margin-top:35px}.pipeline{overflow-x:auto;padding:17px 14px}.pipeline-inner{min-width:810px}.section{padding:64px 0}.section-head{display:block;margin-bottom:22px}.section-intro{margin-top:10px}.about-grid{grid-template-columns:1fr;gap:18px}.value-grid{grid-template-columns:1fr}.value{padding:13px 0}.value+.value{border-left:0;border-top:1px solid var(--line);padding-left:0}.project,.project:nth-child(even){grid-template-columns:1fr}.project:nth-child(even) .project-art{order:0;border-right:0;border-left:0;border-bottom:1px solid #2a4059}.project:nth-child(even) .project-body{order:0}.project-art{min-height:220px;border-left:0;border-bottom:1px solid #2a4059}.project-body{padding:17px}.archive-grid{grid-template-columns:1fr}.archive-item+.archive-item{margin-top:5px}.exp{grid-template-columns:1fr;gap:3px;padding:13px 0}.exp ul{margin-top:3px}.tech-grid{grid-template-columns:1fr 1fr}.skills-grid{grid-template-columns:1fr 1fr}.education-grid{grid-template-columns:1fr}.contact-row{align-items:flex-start;flex-direction:column}.contact-actions{margin-top:14px}.footer-row{flex-direction:column}}
+@media(max-width:400px){.tech-grid,.skills-grid{grid-template-columns:1fr}.facts{column-gap:12px}.hero-name{font-size:55px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+<style>
+/* Proporciones y tipografía revisadas con la referencia visual. */
+:root{--max:1200px}body{font-size:16px;line-height:1.7}.wrap{width:min(1160px,calc(100% - 96px))}.nav{width:min(1280px,calc(100% - 52px))}.brand{font-size:16px}.logo{width:34px;height:34px}.links{gap:clamp(12px,1.5vw,20px)}.links a{font-size:13px}.theme-btn,.menu-btn{width:44px;height:44px;font-size:17px}
+.hero{padding-top:180px;min-height:0;padding-bottom:70px}.hero-top,.pipeline-wrap{max-width:1160px}.hero-top{gap:48px}.hero-name{font-size:clamp(62px,7vw,98px)}.role{font-size:clamp(27px,2.7vw,37px)}.stackline{font-size:16px;line-height:1.8}.meta{font-size:14px}.btn{font-size:14px;padding:12px 18px}.pipeline{padding:34px 30px 28px}.stage-labels span{font-size:13px}.node{min-height:62px;padding:10px 12px}.node b{font-size:13px}.node small{font-size:10px}.node-icon{width:27px;height:27px;font-size:13px}.decision{font-size:13px}.pipeline-note{font-size:10px}
+.section{padding:96px 0}.section-head{gap:42px;margin-bottom:38px}.kicker{font-size:11px}.section-title{font-size:clamp(36px,4.5vw,54px);line-height:1.08;margin-top:10px}.section-intro{font-size:16px;line-height:1.8;max-width:470px}
+.about-grid{grid-template-columns:minmax(260px,.78fr) minmax(290px,1fr) minmax(220px,.75fr);grid-template-areas:"photo text facts";gap:30px;align-items:stretch}.about-grid:before{content:"ESPACIO PARA TU FOTO";grid-area:photo;min-height:370px;aspect-ratio:.94;display:grid;place-items:center;text-align:center;padding:20px;border:1px solid #344e69;border-radius:20px;color:#d7e4ed;font-size:13px;letter-spacing:.08em;background:linear-gradient(145deg,rgba(54,198,206,.1),transparent 48%),radial-gradient(rgba(123,165,190,.16) 1px,transparent 1px),#14263b;background-size:auto,18px 18px,auto;box-shadow:inset 0 0 0 14px rgba(14,26,44,.15),inset 0 0 0 15px rgba(141,171,194,.16)}.about-copy{grid-area:text;font-size:15px;line-height:1.85;color:#b9c8d5;margin:0}.facts{grid-area:facts;align-content:center;column-gap:22px}.fact{padding:13px 0}.fact small{font-size:11px}.fact b{font-size:13px;line-height:1.45}.value-grid{margin-top:36px}.value{padding:23px 24px 24px 0}.value+.value{padding-left:24px}.value .num{font-size:10px}.value h3{font-size:17px;margin:9px 0 7px}.value p{font-size:13px;line-height:1.65}
+.project-list{gap:22px}.project,.project:nth-child(even){grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);border-radius:16px}.project-body{padding:28px 30px}.project-label{font-size:10px;line-height:1.5}.project h3{font-size:25px;line-height:1.2;margin:11px 0 8px}.project-sub{font-size:13px;line-height:1.6;margin-bottom:11px}.project-body>p{font-size:14px;line-height:1.75}.project-body ul{margin-top:14px;padding-left:19px;gap:7px}.project-body li{font-size:13px;line-height:1.65}.tags{gap:7px;margin-top:16px}.tags span{font-size:10px;padding:5px 8px;border-radius:6px}.project-art{min-height:310px;padding:24px}.project-art svg{max-width:410px}.art-caption{right:14px;bottom:10px;font-size:9px}.archive{margin-top:26px;padding:22px 24px;border-radius:14px}.archive h3{font-size:16px;margin-bottom:14px}.archive-grid{gap:20px}.archive-item{padding-left:13px}.archive-item b{font-size:13px}.archive-item span{font-size:12px;line-height:1.6}
+.experience-list{border-top:0;max-width:1000px;margin-left:8px;padding-left:29px;border-left:2px solid #2c455e}.exp{display:block;position:relative;padding:0 0 36px;margin:0;border-bottom:0}.exp:before{content:"";position:absolute;left:-37px;top:8px;width:13px;height:13px;border:3px solid var(--gold);border-radius:50%;background:var(--bg)}.exp-date{font-size:13px;color:var(--gold);font-weight:700}.exp-company{font-size:16px;color:var(--cyan);margin-top:4px}.exp-title{font-size:22px;line-height:1.25;color:#f1f5f8;margin:4px 0 12px}.exp ul{padding-left:18px;gap:7px;color:#b9c6d3}.exp li{font-size:14px;line-height:1.7}
+.filters{gap:9px;margin-bottom:22px}.filter{font-size:12px;padding:9px 13px}.tech-grid,.skills-grid{gap:13px}.tech-group,.skill{padding:19px;border-radius:12px}.tech-group h3,.skill h3{font-size:15px;margin-bottom:10px}.tech-tags{gap:7px}.tech-tags span{font-size:11px;padding:6px 9px}.skill p{font-size:14px;line-height:1.65}
+.education-grid{grid-template-columns:1fr;gap:16px}.edu{min-height:165px;padding:27px 30px;gap:24px;border-radius:18px;align-items:flex-start;background:linear-gradient(120deg,#172941,#14243a)}.edu-year{min-width:66px;font-size:18px;line-height:1.4}.edu h3{font-size:25px;line-height:1.25;margin:7px 0}.edu p{font-size:15px!important;color:#b8c6d2!important;line-height:1.6}.edu-primary{box-shadow:inset 3px 0 var(--cyan)}.cert-list{gap:9px;margin-top:18px}.cert-list span{font-size:12px;padding:8px 11px}.contact{padding:72px 0}.contact h2{font-size:44px}.contact p{font-size:15px}.footer{font-size:12px;padding:20px 0}
+[data-theme="light"] .about-grid:before{color:#234251;border-color:#c8d8df;background-color:#e8f0f2;box-shadow:inset 0 0 0 14px rgba(255,255,255,.35),inset 0 0 0 15px rgba(141,171,194,.3)}[data-theme="light"] .edu{background:linear-gradient(120deg,#fff,#f1f6f7)}[data-theme="light"] .edu h3{color:#172832}[data-theme="light"] .experience-list{border-color:#ccdce1}[data-theme="light"] .exp-title{color:#172832}
+@media(max-width:1050px){.nav{width:calc(100% - 44px)}.links{display:none;position:absolute;top:70px;left:0;right:0;background:#101e31;border-bottom:1px solid #30475e;padding:20px 28px;flex-direction:column;align-items:flex-start;gap:14px}.links.open{display:flex}.links a{font-size:15px}.menu-btn{display:block}.hero{padding-top:155px}.about-grid{grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr);grid-template-areas:"photo text" "photo facts";gap:26px}.project,.project:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(285px,.86fr)}.project-body{padding:23px}.project h3{font-size:22px}}
+@media(max-width:730px){.wrap{width:calc(100% - 36px)}.hero{padding-top:105px}.about-grid{grid-template-columns:1fr;grid-template-areas:"photo" "text" "facts";gap:22px}.about-grid:before{min-height:330px;max-width:420px;width:100%;aspect-ratio:1}.section{padding:68px 0}.section-head{display:block;margin-bottom:26px}.section-intro{margin-top:12px}.project,.project:nth-child(even){grid-template-columns:1fr}.project-art{min-height:245px}.experience-list{margin-left:4px;padding-left:22px}.exp:before{left:-30px}.exp-title{font-size:21px}.edu{padding:22px 20px;gap:15px}.edu-year{min-width:52px;font-size:15px}.edu h3{font-size:21px}}
+@media(max-width:430px){.wrap{width:calc(100% - 30px)}.hero-name{font-size:clamp(48px,13vw,60px)}.section-title{font-size:36px}.tech-grid,.skills-grid{grid-template-columns:1fr}.edu{display:block}.edu-year{margin-bottom:9px}.contact h2{font-size:38px}}
+</style>
+<style>
+.about-grid:before{align-self:start}
+.project,.project:nth-child(even){grid-template-columns:minmax(300px,.92fr) minmax(0,1.08fr)}.project-art,.project:nth-child(even) .project-art{order:0;border-left:0;border-right:1px solid #2a4059}.project-body,.project:nth-child(even) .project-body{order:1}
+@media(min-width:731px) and (max-width:1050px){.hero-name{font-size:clamp(54px,6.2vw,72px)}.pipeline{overflow-x:auto}.pipeline-inner{min-width:920px}}
+@media(max-width:730px){.project,.project:nth-child(even){grid-template-columns:1fr}.project-art,.project:nth-child(even) .project-art{order:0;border:0;border-bottom:1px solid #2a4059}.project-body,.project:nth-child(even) .project-body{order:1}}
+</style>
+<style>
+.about-grid:before{content:none!important;display:none!important}
+.portrait-photo{grid-area:photo;align-self:start;margin:0;width:100%;height:390px;aspect-ratio:.94;overflow:hidden;border:1px solid #3c566f;border-radius:20px;background:#fff;box-shadow:0 20px 48px rgba(0,0,0,.22)}.portrait-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 26%}
+@media(max-width:730px){.portrait-photo{height:360px;max-width:420px;width:100%;aspect-ratio:1}}
+</style>
+<style>
+.links a{position:relative;padding:8px 0}.links a:after{content:"";position:absolute;left:0;bottom:2px;width:0;height:2px;background:var(--cyan);transition:width .22s ease}.links a:hover:after,.links a.current:after{width:100%}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}.reveal.is-visible{opacity:1;transform:translateY(0)}
+.pipeline.is-visible .node{animation:node-arrive .48s both}.pipeline.is-visible .node:nth-of-type(1){animation-delay:.04s}.pipeline.is-visible .node:nth-of-type(2){animation-delay:.12s}.pipeline.is-visible .node:nth-of-type(3){animation-delay:.2s}.pipeline.is-visible .node:nth-of-type(4){animation-delay:.28s}
+@keyframes node-arrive{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.to-top{position:fixed;right:28px;bottom:26px;z-index:35;width:48px;height:48px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:var(--cyan);color:#08202a;font-size:23px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.24);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}.to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}.to-top:hover{transform:translateY(-3px)}
+@media(max-width:730px){.to-top{right:18px;bottom:18px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal.is-visible,.to-top,.links a:after{opacity:1;transform:none;transition:none}.pipeline.is-visible .node{animation:none}}
+</style>
+<style>
+.geomatics{background:linear-gradient(180deg,#101c2e,#0e1a2c);border-block:1px solid rgba(255,255,255,.05)}.map-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.map-card{overflow:hidden;border:1px solid #2a4059;border-radius:16px;background:#14263b;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}.map-card:hover{transform:translateY(-4px);border-color:#3d8490;box-shadow:0 16px 36px rgba(0,0,0,.18)}.map-image{display:block;height:220px;background:#0b1523;overflow:hidden}.map-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s ease}.map-image:hover img{transform:scale(1.025)}.map-card-body{padding:19px 20px 22px}.map-kind{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--cyan)}.map-card h3{font-size:19px;line-height:1.25;margin:7px 0 6px}.map-card p{font-size:13px;line-height:1.65;color:#aebdca;margin:0}.map-pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;height:220px;background:#253b52}.map-pair a{display:block;min-width:0;background:#0b1523;overflow:hidden}.map-pair img{display:block;width:100%;height:100%;object-fit:contain}.video-feature{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.55fr);gap:28px;align-items:center;margin-top:30px;padding:22px;border:1px solid #2a4059;border-radius:18px;background:linear-gradient(110deg,#14263b,#101d30)}.video-frame{overflow:hidden;border:1px solid #263e58;border-radius:12px;background:#050a10}.video-frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#050a10}.video-copy h3{font-size:30px;line-height:1.15;margin:9px 0}.video-copy p{font-size:14px;line-height:1.7;color:#b4c2cf}.video-hint{font-size:11px;color:#7f95a9;letter-spacing:.04em}.map-card a:focus-visible,.video-frame video:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[data-theme="light"] .geomatics{background:#eaf0f2;border-color:#d5e0e5}[data-theme="light"] .map-card,[data-theme="light"] .video-feature{background:#fff;border-color:#d1dce2}[data-theme="light"] .map-card p,[data-theme="light"] .video-copy p{color:#536978}[data-theme="light"] .map-image,[data-theme="light"] .map-pair a,[data-theme="light"] .video-frame{background:#e8eef1}[data-theme="light"] .video-frame{border-color:#cbd8df}
+@media(max-width:1050px){.map-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.video-feature{grid-template-columns:minmax(0,1.25fr) minmax(220px,.75fr)}}
+@media(max-width:730px){.map-gallery{grid-template-columns:1fr}.map-image,.map-pair{height:auto;aspect-ratio:16/9}.map-pair img{height:100%}.video-feature{grid-template-columns:1fr;gap:18px;padding:15px}.video-copy h3{font-size:26px}}
+</style>
+<style>
+.value-grid{background:transparent;border:0;gap:14px}.value,.value+.value{padding:22px 22px 24px;border:1px solid #2b435c;border-radius:14px;background:linear-gradient(145deg,#172b42,#13243a);transition:transform .2s ease,border-color .2s ease,background .2s ease}.value+.value{border-left:1px solid #2b435c}.value:hover{transform:translateY(-3px);border-color:#397783;background:linear-gradient(145deg,#19364b,#14283e)}.value .num{color:#54d0d3}.value h3{color:#eef3f7}.value p{color:#b4c3d0}
+[data-theme="light"] .value-grid{background:transparent;border:0}[data-theme="light"] .value,[data-theme="light"] .value+.value{background:#fff;border-color:#d4dfe6}[data-theme="light"] .value:hover{background:#f2f8f9;border-color:#8dcbd0}[data-theme="light"] .value h3{color:#172832}[data-theme="light"] .value p{color:#536a78}
+</style>
+<style>
+.metrics-section{background:linear-gradient(180deg,#101c2e,#0e1a2c);border-top:1px solid rgba(255,255,255,.05)}.metrics-panel{padding:clamp(22px,4vw,38px);border:1px solid #2b415b;border-radius:18px;background:linear-gradient(145deg,#172941,#14243a);box-shadow:0 22px 54px rgba(0,0,0,.14)}.metrics-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:24px}.metrics-heading h2{font-size:clamp(28px,3vw,36px);margin:6px 0 0;letter-spacing:-.04em}.metrics-heading p{margin:8px 0 0;color:#aebdca;font-size:14px}.metrics-status{display:inline-flex;align-items:center;gap:8px;flex:none;margin-top:6px;padding:8px 11px;border:1px solid #38516b;border-radius:999px;color:#bdc9d5;font-size:12px}.metrics-status i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(244,193,94,.28)}.metrics-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}.metric-tile{min-height:104px;padding:16px 18px;border:1px solid #2e4762;border-radius:12px;background:rgba(10,24,40,.24)}.metric-tile span{display:block;color:#aebed0;font-size:12px}.metric-tile strong{display:block;margin-top:6px;color:#f1f5f8;font-size:28px;line-height:1.2}.metric-tile small{display:block;margin-top:5px;color:#8298ad;font-size:11px}.metrics-visuals{display:grid;grid-template-columns:1.5fr .9fr;gap:14px}.metric-chart,.metric-languages{padding:18px;border:1px solid #2e4762;border-radius:12px;background:rgba(10,24,40,.2)}.metric-visual-heading{display:flex;justify-content:space-between;gap:12px;margin:0 0 13px;color:#dfe7ef;font-size:13px;font-weight:700}.metric-visual-heading span{color:#91a5b9;font-size:11px;font-weight:500}.chart-empty{position:relative;display:grid;place-items:center;min-height:178px;overflow:hidden;border-bottom:1px solid #52677e;background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,rgba(126,156,180,.13) 44px,transparent 45px)}.chart-empty p{max-width:340px;padding:0 16px;color:#9fb0c0;font-size:13px;text-align:center}.language-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px;color:#c7d2dc;font-size:12px}.language-row b{font-size:13px;color:#e8eef3}.language-track{height:7px;margin-top:7px;overflow:hidden;border-radius:999px;background:#293e54}.language-track span{display:block;width:0;height:100%;border-radius:inherit;background:var(--cyan)}.metric-details{margin-top:16px;border-top:1px solid #30465e;padding-top:14px}.metric-details summary{width:max-content;color:var(--cyan);font-size:13px;font-weight:750;cursor:pointer}.metrics-table{width:min(100%,440px);margin-top:12px;border-collapse:collapse;color:#dce5ed;font-size:12px}.metrics-table th,.metrics-table td{padding:9px 0;border-bottom:1px solid #30465e;text-align:left}.metrics-table th{color:#aebed0;font-weight:500}.metrics-table th:last-child,.metrics-table td:last-child{text-align:right}.metrics-table .empty-row{text-align:left;color:#91a4b7}.metrics-note{margin-top:17px;padding-top:14px;border-top:1px solid #30465e;color:#91a4b7;font-size:12px;line-height:1.6}
+[data-theme="light"] .metrics-section{background:#eaf0f2;border-color:#d5e0e5}[data-theme="light"] .metrics-panel{background:#fff;border-color:#d1dce2}[data-theme="light"] .metrics-heading p,[data-theme="light"] .metrics-note{color:#536978}[data-theme="light"] .metrics-status,[data-theme="light"] .metric-visual-heading span{color:#526a78}[data-theme="light"] .metric-tile,[data-theme="light"] .metric-chart,[data-theme="light"] .metric-languages{background:#f5f8fa;border-color:#d4dfe6}[data-theme="light"] .metric-tile strong,[data-theme="light"] .metric-visual-heading,[data-theme="light"] .language-row b{color:#172832}[data-theme="light"] .metric-tile span,[data-theme="light"] .language-row{color:#536978}[data-theme="light"] .metric-tile small,[data-theme="light"] .chart-empty p{color:#647887}[data-theme="light"] .metrics-status,[data-theme="light"] .metric-details{border-color:#d4dfe6}[data-theme="light"] .chart-empty{border-color:#9aabb7;background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,rgba(72,103,127,.12) 44px,transparent 45px)}[data-theme="light"] .metrics-table{color:#334b5b}[data-theme="light"] .metrics-table th,[data-theme="light"] .metrics-table td{border-color:#d4dfe6}[data-theme="light"] .metrics-table th,[data-theme="light"] .metrics-table .empty-row{color:#536978}[data-theme="light"] .language-track{background:#d9e3e8}
+@media(max-width:730px){.metrics-heading{flex-direction:column;gap:12px}.metrics-status{margin-top:0}.metrics-overview{grid-template-columns:1fr}.metric-tile{min-height:88px}.metrics-visuals{grid-template-columns:1fr}.chart-empty{min-height:150px}.metric-chart,.metric-languages{padding:15px}}
+</style>
 </head>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <body id="page-top">
-        <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-            <div class="container">
-                <a class="navbar-brand js-scroll-trigger" href="#page-top"> Perfil Profesional</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                    Menu
-                    <i class="fas fa-bars ms-1"></i>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarResponsive">
-                    <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
-                        <li class="nav-item"><a class="nav-link" href="#services">Servicios</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#portfolio">Portafolio</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#about">experiencia</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tecnologia">Ti</a></li>
-                       
-                    </ul>
-                </div>
-            </div>
-        </nav>
-
-
-
-
-
-
-<!-- Header -->
-<header class="masthead">
-
-  <!-- VIDEO BACKGROUND -->
-  <video class="masthead-video" autoplay muted loop playsinline preload="metadata">
-    <source src="assets/video/portada2.mp4" type="video/mp4">
-  </video>
-
-  <!-- Overlay para legibilidad -->
-  <div class="masthead-overlay"></div>
-
-  <div class="container container-maximize">
-    <div class="hero-container">
-      <div class="row">
-
-        <div class="col-xs-12 col-sm-12 col-md-8">
-          <div class="intro-text">
-
-            <div class="intro-heading text-uppercase">Consultoría y Desarrollo GIS</div>
-            <div class="intro-lead-in">J. Alexander Chiara Linares</div>
-
-            <p class="white-with-blue-shadow">
-              <i class="fa fa-graduation-cap"></i>
-              Consultor y Especialista GIS en catastro urbano. Desarrollo e implementación de soluciones ArcGIS y Open Source (GeoServer, PostGIS, MapStore), visores Web GIS, Dashboards y automatización de procesos.
-              <i class="far fa-map"></i>
-            </p>
-
-          </div>
-        </div>
-
-        <div class="col-xs-12 col-sm-12 col-md-4" style="margin-top: 15px">
-          <div class="intro-text">
-            <div class="team-member team-member-margin">
-              <img class="mx-auto rounded-circle" src="assets/img/team/josue-alexander-chiara-linares.jpg" alt="Josue Alexander Chiara Linares">
-              <h4>[JACHIARA LINARES]</h4>
-              <p class="text-light"></p>
-              <ul class="list-inline social-buttons">
-                <li class="list-inline-item">
-                  <a href="https://www.linkedin.com/in/josue-alexander-chiara-linares-6b4b30160/" target="_blank" title="Linkedin - josue-alexander-chiara-linares.">
-                    <i class="fa fa-share-alt"></i>
-                  </a>
-                </li>
-
-                <li class="list-inline-item">
-                  <a href="https://wa.me/51902598250" target="_blank" title="Whatsapp">
-                    <i class="fab fa-whatsapp-square"></i>
-                  </a>
-                </li>
-              </ul>
-
-              <p class="white-with-dark-shadow">
-                <i class="far fa-envelope-open" aria-hidden="true"></i> josue.chiara2@gmail.com<br>
-                Perú - Lima
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</header>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        <!-- Services-->
-
-
-
-
- <section class="bg-light py-5" id="services">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2 class="section-heading text-uppercase">Servicios</h2>
-      <h3 class="section-subheading text-muted">
-        Consultoría, desarrollo, capacitación y despliegue de soluciones GIS y geoespaciales.
-      </h3>
-    </div>
-
-    <div class="row text-center">
-      
-      <div class="col-md-4 mb-5">
-        <span class="fa-stack fa-4x">
-          <i class="fas fa-circle fa-stack-2x text-primary"></i>
-          <i class="far fa-map fa-stack-1x fa-inverse"></i>
-        </span>
-        <h4 class="my-3">Visores Web GIS</h4>
-        <p class="text-muted">
-          Análisis, diseño y desarrollo de visores Web GIS para la visualización,
-          análisis y soporte a la toma de decisiones institucionales.
-        </p>
-      </div>
-
-      <div class="col-md-4 mb-5">
-        <span class="fa-stack fa-4x">
-          <i class="fas fa-circle fa-stack-2x text-primary"></i>
-          <i class="fas fa-database fa-stack-1x fa-inverse"></i>
-        </span>
-        <h4 class="my-3">Bases de Datos Espaciales</h4>
-        <p class="text-muted">
-          Diseño, modelado y administración de geodatabases orientadas a catastro,
-          gestión territorial e interoperabilidad institucional.
-        </p>
-      </div>
-
-      <div class="col-md-4 mb-5">
-        <span class="fa-stack fa-4x">
-          <i class="fas fa-circle fa-stack-2x text-primary"></i>
-          <i class="fas fa-cogs fa-stack-1x fa-inverse"></i>
-        </span>
-        <h4 class="my-3">Automatización GIS</h4>
-        <p class="text-muted">
-          Automatización de procesos GIS mediante Python, Model Builder y SQL,
-          optimizando flujos de trabajo cartográficos y gestión de datos espaciales.
-        </p>
-      </div>
-
-      <div class="col-md-4 offset-md-4">
-        <span class="fa-stack fa-4x">
-          <i class="fas fa-circle fa-stack-2x text-primary"></i>
-          <i class="fas fa-laptop fa-stack-1x fa-inverse"></i>
-        </span>
-        <h4 class="my-3">Capacitación en Software GIS</h4>
-        <p class="text-muted">
-          Capacitación técnica en software GIS para catastro y gestión territorial,
-          utilizando QGIS, ArcGIS Pro y plataformas Web GIS.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        <!-- Portfolio Grid-->
-        
-        
-
-
-
-
-<!-- Portfolio Grid-->
-
-
-
-
-<!-- Portfolio Grid-->
-
-
-
-
-
-
-
-
-<section class="page-section bg-light section-gis-bg" id="portfolio">
-  <div class="container">
-    <div class="text-center">
-      <h2 class="section-heading text-uppercase">Portafolio</h2>
-      <h3 class="section-subheading text-muted">
-        Proyectos y soluciones GIS implementadas
-      </h3>
-    </div>
-
-    <div class="row">
-
-      <!-- Portfolio item 1 -->
-      <div class="col-lg-4 col-sm-6 mb-4">
-        <div class="portfolio-item">
-          <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal1">
-            <div class="portfolio-hover">
-              <div class="portfolio-hover-content">
-                <i class="fas fa-plus fa-3x"></i>
-              </div>
-            </div>
-            <img class="img-fluid" src="assets/img/portfolio/1.jpg" alt="Infraestructura GIS en la nube y dedicado" />
-          </a>
-          <div class="portfolio-caption">
-            <div class="portfolio-caption-heading">Infraestructura GIS</div>
-            <div class="portfolio-caption-subheading text-muted">Docker · Tomcat · Oracle XE</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Portfolio item 2 -->
-      <div class="col-lg-4 col-sm-6 mb-4">
-        <div class="portfolio-item">
-          <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal2">
-            <div class="portfolio-hover">
-              <div class="portfolio-hover-content">
-                <i class="fas fa-plus fa-3x"></i>
-              </div>
-            </div>
-            <img class="img-fluid" src="assets/img/portfolio/2.jpg" alt="Encuesta georreferenciada offline con QField" />
-          </a>
-          <div class="portfolio-caption">
-            <div class="portfolio-caption-heading">QField (Offline)</div>
-            <div class="portfolio-caption-subheading text-muted">Trabajo de campo · Formularios</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Portfolio item 3 (Fibra Óptica) -->
-      <div class="col-lg-4 col-sm-6 mb-4">
-        <div class="portfolio-item">
-          <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal3">
-            <div class="portfolio-hover">
-              <div class="portfolio-hover-content">
-                <i class="fas fa-plus fa-3x"></i>
-              </div>
-            </div>
-            <img class="img-fluid" src="assets/img/portfolio/3.jpg" alt="Tendido de fibra óptica - visor GIS" />
-          </a>
-          <div class="portfolio-caption">
-            <div class="portfolio-caption-heading">Tendido de Fibra Óptica</div>
-            <div class="portfolio-caption-subheading text-muted">Telecomunicaciones · Control de avance</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Portfolio item 4 (Dashboard: link directo) -->
-      <div class="col-lg-4 col-sm-6 mb-4 mb-lg-0">
-        <div class="portfolio-item">
-          <a class="portfolio-link"
-             href="https://alexanderchiara.maps.arcgis.com/apps/dashboards/3b2132c408514f01a8f4c27b77c71444"
-             target="_blank"
-             rel="noopener noreferrer">
-            <div class="portfolio-hover">
-              <div class="portfolio-hover-content">
-                <i class="fas fa-external-link-alt fa-3x"></i>
-              </div>
-            </div>
-            <img class="img-fluid" src="assets/img/portfolio/4.jpg" alt="Dashboard GIS en ArcGIS Online" />
-          </a>
-
-          <div class="portfolio-caption">
-            <div class="portfolio-caption-heading">Dashboard GIS</div>
-            <div class="portfolio-caption-subheading text-muted">ArcGIS Online · Indicadores</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Portfolio item 5 (API Catastral) -->
-      <div class="col-lg-4 col-sm-6 mb-4 mb-sm-0">
-        <div class="portfolio-item">
-          <!-- ✅ AQUÍ VA EL CAMBIO: MODAL 5 -->
-          <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal5">
-            <div class="portfolio-hover">
-              <div class="portfolio-hover-content">
-                <i class="fas fa-plus fa-3x"></i>
-              </div>
-            </div>
-            <img class="img-fluid" src="assets/img/portfolio/api.jpg" alt="API Catastral documentada con Swagger" />
-          </a>
-          <div class="portfolio-caption">
-            <div class="portfolio-caption-heading">API Catastral</div>
-            <div class="portfolio-caption-subheading text-muted">Swagger · GeoPackage · GeoJSON</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Portfolio item 6 -->
-      <div class="col-lg-4 col-sm-6">
-        <div class="portfolio-item">
-          <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal6">
-            <div class="portfolio-hover">
-              <div class="portfolio-hover-content">
-                <i class="fas fa-plus fa-3x"></i>
-              </div>
-            </div>
-            <img class="img-fluid" src="assets/img/portfolio/geoserver.jpg" alt="GeoServer demo y servicios OGC" />
-          </a>
-          <div class="portfolio-caption">
-            <div class="portfolio-caption-heading">GeoServer (Demo)</div>
-            <div class="portfolio-caption-subheading text-muted">WMS/WFS · Publicación OGC</div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        <!-- About-->
-        <section class="bg-light py-5" id="about">
-            <div class="container">
-                <div class="text-center">
-                    <h2 class="section-heading text-uppercase">EXPERIENCIA LABORAL
-                        </h2>
-
-                    <br>  <br>
-                    <h3 class="section-subheading text-muted"></h3>
-                </div>
-              
-
-
-
-
-
-                <ul class="timeline">
-
-
-
-
-
-
-
-
-
-
-
-  <!-- COFOPRI -->
-  <li>
-    <div class="timeline-image">
-      <img class="rounded-circle img-fluid" src="assets/img/about/cofopri.jpg" alt="COFOPRI" />
-    </div>
-
-    <div class="timeline-panel">
-      <div class="timeline-heading">
-        <h6>Junio 2025 – Setiembre 2025</h6>
-        <h5 class="subheading">COFOPRI – Unidad Ejecutora 003</h5>
-        <h6>ANALISTA GIS PARA LA GESTIÓN DEL SICUN</h6>
-        <hr>
-      </div>
-
-      <div class="timeline-body">
-        <ul class="text-muted">
-          <li>Análisis de información catastral gráfica y bases de datos cartográficas municipales.</li>
-          <li>Identificación y estandarización de variables espaciales vinculadas al Sistema de Información Catastral Urbano Nacional (SICUN).</li>
-          <li>Definición de equivalencias de campos para la migración de información cartográfica hacia la base de datos espacial del SICUN.</li>
-          <li>Validación de información gráfica y alfanumérica migrada, asegurando consistencia con la información fuente.</li>
-          <li>Apoyo técnico a la gestión del proyecto de catastro urbano financiado por el Banco Internacional de Reconstrucción y Fomento (BIRF).</li>
-        </ul>
-      </div>
-    </div>
-  </li>
-
-  <!-- NIPPON 1 (CERTIFICADO GLOBAL) -->
-  <li class="timeline-inverted">
-    <div class="timeline-image">
-      <img class="rounded-circle img-fluid" src="assets/img/about/3.jpg" alt="Nippon Koei LAC" />
-    </div>
-
-    <div class="timeline-panel">
-      <div class="timeline-heading">
-        <h6>Enero 2024 – Abril 2025</h6>
-        <h5 class="subheading">Consorcio Drenaje Pluvial Urbano – Nippon Koei LAC</h5>
-        <h6>CONSULTOR / DESARROLLADOR GIS</h6>
-        <hr>
-      </div>
-
-      <div class="timeline-body">
-        <ul class="text-muted">
-          <li>Desarrollo e implementación del Sistema de Información de Drenaje Pluvial Urbano Sostenible, en el marco del Programa Integral de Drenaje Pluvial en Ciudades Priorizadas del Perú.</li>
-          <li>Diseño, creación y administración de bases de datos espaciales para gobiernos locales, incluyendo diagramas entidad–relación y diccionarios de datos.</li>
-          <li>Actualización y estandarización de geodatabases conforme a los requerimientos técnicos del MVCS y la OGEI.</li>
-          <li>Publicación, validación y aseguramiento del correcto funcionamiento de servicios geoespaciales en ArcGIS Server.</li>
-          <li>Implementación de soluciones GIS Open Source mediante GeoServer, PostgreSQL/PostGIS y MapStore, para la gestión territorial en gobiernos locales.</li>
-          <li>Desarrollo de sistemas GIS para el Ministerio de Vivienda utilizando ArcGIS Online, ArcGIS Server, ArcGIS Pro y Dashboards, incluyendo paneles interactivos para monitoreo y análisis en tiempo real.</li>
-          <li>Ejecución de pruebas y validación de software y bases de datos en entornos de desarrollo, verificando rendimiento, estabilidad e integración.</li>
-          <li>Elaboración de manuales técnicos y material audiovisual para capacitación y soporte técnico a usuarios institucionales.</li>
-        </ul>
-      </div>
-    </div>
-  </li>
-
-  <!-- NIPPON 2 (DESARROLLADOR GIS) -->
-  <li>
-    <div class="timeline-image">
-      <img class="rounded-circle img-fluid" src="assets/img/about/3.jpg" alt="Nippon Koei LAC" />
-    </div>
-
-    <div class="timeline-panel">
-      <div class="timeline-heading">
-        <h6>Junio 2024 – Abril 2025</h6>
-        <h5 class="subheading">Consorcio Drenaje Pluvial Urbano – Nippon Koei LAC</h5>
-        <h6>DESARROLLADOR GIS</h6>
-        <hr>
-      </div>
-
-      <div class="timeline-body">
-        <ul class="text-muted">
-          <li>Desarrollo e implementación del Sistema de Información de Drenaje Pluvial Urbano Sostenible, en el marco del Programa Integral de Drenaje Pluvial en Ciudades Priorizadas del Perú.</li>
-          <li>Pruebas y validación de software y bases de datos en entornos de desarrollo, verificando rendimiento, estabilidad, usabilidad e integración con sistemas existentes antes del despliegue en producción.</li>
-          <li>Implementación de tecnologías GIS Open Source en gobiernos locales mediante GeoServer, PostgreSQL/PostGIS y MapStore, para la publicación, almacenamiento y visualización de información geoespacial.</li>
-          <li>Desarrollo de soluciones GIS orientadas a fortalecer la gestión de la infraestructura de drenaje pluvial a nivel local.</li>
-          <li>Desarrollo del sistema GIS para el Ministerio de Vivienda, utilizando ArcGIS Online, ArcGIS Server, ArcGIS Pro y ArcGIS Dashboards.</li>
-          <li>Diseño de paneles interactivos en ArcGIS Dashboard para el monitoreo y análisis en tiempo real, mejorando la toma de decisiones y la eficiencia en la gestión del drenaje pluvial urbano a nivel nacional.</li>
-        </ul>
-      </div>
-    </div>
-  </li>
-
-  <!-- NIPPON 3 (CONSULTOR / DESARROLLADOR GIS - ENE 2024 – MAR 2024) -->
-  <li class="timeline-inverted">
-    <div class="timeline-image">
-      <img class="rounded-circle img-fluid" src="assets/img/about/3.jpg" alt="Nippon Koei LAC" />
-    </div>
-
-    <div class="timeline-panel">
-      <div class="timeline-heading">
-        <h6>Enero 2024 – Marzo 2024</h6>
-        <h5 class="subheading">Consorcio Drenaje Pluvial Urbano – Nippon Koei LAC</h5>
-        <h6>CONSULTOR / DESARROLLADOR GIS</h6>
-        <hr>
-      </div>
-
-      <div class="timeline-body">
-        <ul class="text-muted">
-          <li>Asesoramiento técnico en la selección de tecnologías GIS, tanto de software licenciado como de código abierto, de acuerdo con las necesidades y capacidades institucionales.</li>
-          <li>Recomendación del uso de software GIS licenciado en el Ministerio de Vivienda para garantizar compatibilidad con sistemas existentes y soporte técnico especializado.</li>
-          <li>Promoción del uso de soluciones GIS Open Source en gobiernos locales, facilitando el acceso a herramientas geoespaciales sin costos de licenciamiento.</li>
-          <li>Evaluación y recomendación de bases de datos espaciales, considerando criterios de escalabilidad, interoperabilidad y requerimientos técnicos.</li>
-          <li>Orientación técnica para la selección e integración de SQL Server, PostgreSQL/PostGIS y otras alternativas de bases de datos con los sistemas GIS implementados.</li>
-        </ul>
-      </div>
-    </div>
-  </li>
-
-  <!-- KIMBIRI -->
-  <li>
-    <div class="timeline-image">
-      <img class="rounded-circle img-fluid" src="assets/img/about/1.jpg" alt="Municipalidad Distrital de Kimbiri" />
-    </div>
-
-    <div class="timeline-panel">
-      <div class="timeline-heading">
-        <h6>Marzo 2023 – Mayo 2023</h6>
-        <h5 class="subheading">Municipalidad Distrital de Kimbiri – La Convención, Cusco</h5>
-        <h6>ESPECIALISTA GIS / DESARROLLADOR GIS</h6>
-        <hr>
-      </div>
-
-      <div class="timeline-body">
-        <ul class="text-muted">
-          <li>Implementación de un Sistema de Información Geográfica (SIG) Open Source para la gestión y análisis de información territorial, optimizando costos, escalabilidad e interoperabilidad.</li>
-          <li>Instalación, configuración y administración del servidor de mapas GeoServer, publicando servicios web geoespaciales WMS, WFS y WCS.</li>
-          <li>Gestión y administración de la base de datos espacial institucional, incluyendo configuración de usuarios, roles y permisos, asegurando integridad y rendimiento.</li>
-          <li>Desarrollo, personalización y mantenimiento de visores cartográficos en MapStore, adaptados a las necesidades operativas de la municipalidad.</li>
-          <li>Optimización y automatización de flujos de trabajo GIS mediante herramientas de código abierto para mejorar la eficiencia en el procesamiento y análisis de información territorial.</li>
-          <li>Capacitación y soporte técnico a usuarios internos y externos para la correcta adopción y uso del SIG institucional.</li>
-        </ul>
-      </div>
-    </div>
-  </li>
-
-  <!-- ICL -->
-  <li class="timeline-inverted">
-    <div class="timeline-image">
-      <img class="rounded-circle img-fluid" src="assets/img/about/2.jpg" alt="Instituto Catastral de Lima (ICL)" />
-    </div>
-
-    <div class="timeline-panel">
-      <div class="timeline-heading">
-        <h6>Marzo 2020 – Enero 2023</h6>
-        <h5 class="subheading">Instituto Catastral de Lima (ICL)</h5>
-        <h6>TÉCNICO SIG / DESARROLLADOR GIS</h6>
-        <hr>
-      </div>
-
-      <div class="timeline-body">
-        <ul class="text-muted">
-          <li>Implementación y administración de la Geodatabase Corporativa, asegurando su adecuada estructuración, optimización y mantenimiento para una gestión eficiente de la información espacial.</li>
-          <li>Gestión de servidores de mapas mediante SQL Server y ArcGIS Server, garantizando disponibilidad, rendimiento y seguridad de los servicios cartográficos en entornos web y desktop.</li>
-          <li>Administración del Sistema de Información Territorial (SIT), asegurando su operatividad, actualización y mejora continua para la toma de decisiones institucionales.</li>
-          <li>Análisis y georreferenciación de información gráfica proveniente de diversas gerencias y entidades de la Municipalidad Metropolitana de Lima (MML), consolidando datos para la planificación y gestión territorial.</li>
-          <li>Diseño, desarrollo y supervisión de aplicaciones Web GIS mediante ArcGIS Web AppBuilder, facilitando la consulta y el análisis de información geoespacial.</li>
-          <li>Automatización de geoprocesos mediante Model Builder y Python, optimizando tareas repetitivas y mejorando la eficiencia en el procesamiento de datos espaciales.</li>
-          <li>Coordinación interinstitucional con entidades públicas y privadas para la integración, sistematización y desarrollo de aplicaciones Web GIS, promoviendo el uso de tecnologías geoespaciales en la gestión urbana.</li>
-        </ul>
-      </div>
-    </div>
-  </li>
-
-  <!-- Win -->
-  <li>
-    <div class="timeline-image">
-      <img class="rounded-circle img-fluid" src="assets/img/about/win.png" alt="Consorcio Optical" />
-    </div>
-
-    <div class="timeline-panel">
-      <div class="timeline-heading">
-        <h6>Junio 2018 – Enero 2020</h6>
-        <h5 class="subheading">Win – Telecomunicaciones</h5>
-        <h6>ANALISTA CAD</h6>
-        <hr>
-      </div>
-
-      <div class="timeline-body">
-        <ul class="text-muted">
-          <li>Elaboración de expedientes técnicos para la instalación de postes y canalizaciones subterráneas en distritos de Lima Metropolitana, en el marco de proyectos de tendido de fibra óptica.</li>
-          <li>Recopilación y análisis de información técnica, evaluación del impacto en la infraestructura urbana y verificación del cumplimiento de normativas municipales.</li>
-          <li>Análisis y georreferenciación de infraestructura de telecomunicaciones, incluyendo postes, tendido de fibra óptica y buzones.</li>
-          <li>Implementación de dashboards interactivos para la visualización y gestión en tiempo real de la infraestructura, mejorando la toma de decisiones y la eficiencia operativa del área.</li>
-        </ul>
-      </div>
-    </div>
-  </li>
-
-  <!-- TAY&CHI -->
-  <li class="timeline-inverted">
-    <div class="timeline-image">
-      <img class="rounded-circle img-fluid" src="assets/img/about/taychi.jpg" alt="Tay&Chi Consultores Asociados S.A.C." />
-    </div>
-
-    <div class="timeline-panel">
-      <div class="timeline-heading">
-        <h6>Febrero 2017 – Marzo 2018</h6>
-        <h5 class="subheading">Tay&Chi Consultores Asociados S.A.C.</h5>
-        <h6>ANALISTA DE MERCADEO (GEOMARKETING)</h6>
-        <hr>
-      </div>
-
-      <div class="timeline-body">
-        <ul class="text-muted">
-          <li>Análisis de mercado mediante metodologías de GeoMarketing, integrando información territorial y datos comerciales.</li>
-          <li>Obtención y análisis de muestras georreferenciadas para la identificación de patrones espaciales de clientes.</li>
-          <li>Elaboración de mapas geoestadísticos para visualizar zonas de mayor y menor concentración de clientes.</li>
-          <li>Segmentación territorial por tipo de cliente, orientada a la toma de decisiones estratégicas.</li>
-        </ul>
-      </div>
-    </div>
-  </li>
-
-  <!-- SURCO -->
-  <li>
-    <div class="timeline-image">
-      <img class="rounded-circle img-fluid" src="assets/img/about/surco.png" alt="Municipalidad de Surco" />
-    </div>
-
-    <div class="timeline-panel">
-      <div class="timeline-heading">
-        <h6>Septiembre 2016 – Enero 2017</h6>
-        <h5 class="subheading">Municipalidad de Surco</h5>
-        <h6>ANALISTA GIS</h6>
-        <hr>
-      </div>
-
-      <div class="timeline-body">
-        <ul class="text-muted">
-          <li>Creación y gestión del Observatorio del Delito de Surco, integrando información geoespacial y estadística.</li>
-          <li>Análisis geoestadístico de datos de seguridad ciudadana y elaboración de infografías para difusión institucional.</li>
-          <li>Desarrollo de una plataforma Web GIS, incluyendo visores cartográficos dinámicos con mapas coropléticos (percentiles 33 y 66).</li>
-          <li>Diseño e implementación de formularios web georreferenciados para el registro de información en campo, optimizando la recolección y análisis de datos.</li>
-        </ul>
-      </div>
-    </div>
-  </li>
-
-  <!-- SJM -->
-  <li class="timeline-inverted">
-    <div class="timeline-image">
-      <img class="rounded-circle img-fluid" src="assets/img/about/sjm.jpg" alt="Municipalidad de San Juan de Miraflores" />
-    </div>
-
-    <div class="timeline-panel">
-      <div class="timeline-heading">
-        <h6>Marzo 2015 – Agosto 2016</h6>
-        <h5 class="subheading">Municipalidad de San Juan de Miraflores</h5>
-        <h6>ESPECIALISTA EN GEOMÁTICA Y GIS</h6>
-        <hr>
-      </div>
-
-      <div class="timeline-body">
-        <ul class="text-muted">
-          <li>Análisis geoestadístico para el desarrollo de mapas del delito por sector y mapas de riesgo mediante software GIS.</li>
-          <li>Generación de reportes estadísticos sobre incidencias delictivas del distrito, en coordinación con subgerencias municipales y el Comité Distrital de Seguridad Ciudadana (CODISEC).</li>
-          <li>Implementación de herramientas de gestión mediante JavaScript, CSS y HTML, incluyendo un buscador de cámaras y análisis geoestadístico con mapas de calor (Heat Maps).</li>
-          <li>Apoyo al análisis territorial para la toma de decisiones en seguridad ciudadana.</li>
-        </ul>
-      </div>
-    </div>
-  </li>
-
-
-
-
-
-
-
-  <!-- CIERRE -->
-  
-
-
-
-
-<li class="timeline-inverted">
-  <div class="timeline-image">
-    <div class="timeline-close">
-      <span class="t1">Desde 2014</span>
-      <span class="t2">SIG / GIS</span>
-      <span class="t3">Desarrollo geoespacial</span>
-    </div>
-  </div>
-</li>
-
-
-
-
-
-
-
-</ul>
-
-
-
-
-
-
-
-
-
-
-            </div>
-        </section>
-     
-      
-
-
-
-
-
-
-
-
-
-
-
-
-<section class="page-section bg-light section-gis-bg" id="tecnologia">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2 class="text-uppercase">Tecnología de Información</h2>
-      <p class="text-muted mb-0">Tecnologías con las que he trabajado</p>
-    </div>
-
-    <div class="row justify-content-center">
-      
-      <!-- ArcGIS / ESRI -->
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://developers.arcgis.com/javascript/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/api-javascript-esri.jpg" alt="ArcGIS API for JavaScript" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/esri.jpg" alt="ESRI" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://enterprise.arcgis.com/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/arcgis-server.jpg" alt="ArcGIS Server" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://developers.arcgis.com/javascript/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/esri-js.jpg" alt="ArcGIS JavaScript / ESRI JS" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://developers.arcgis.com/documentation/mapping-apis-and-services/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/esri-api-rest.jpg" alt="ArcGIS REST API" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://www.arcgis.com/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/arcgis-online.jpg" alt="ArcGIS Online" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://developers.arcgis.com/web-appbuilder/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/web appbuilder.jpg" alt="Web AppBuilder for ArcGIS" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://desktop.arcgis.com/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/esri-geodatabase.jpg" alt="ESRI Geodatabase" loading="lazy">
-        </a>
-      </div>
-
-      <!-- Frontend -->
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://developer.mozilla.org/docs/Web/HTML" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/html5-css3-js.jpg" alt="HTML5 CSS3 JavaScript" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://jquery.com/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/jquery-boostrap-3.jpg" alt="jQuery y Bootstrap" loading="lazy">
-        </a>
-      </div>
-
-      <!-- Backend / Dev -->
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/node.jpg" alt="Node.js" loading="lazy">
-        </a>
-      </div>
-
-    
-
-     
-
-      
-
-      <!-- Git -->
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://git-scm.com/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/git.jpg" alt="Git" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://github.com/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/github.jpg" alt="GitHub" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://gitlab.com/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/gitlab.jpg" alt="GitLab" loading="lazy">
-        </a>
-      </div>
-
-      <!-- Bases de datos -->
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/postgresql.png" alt="PostgreSQL" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://www.microsoft.com/sql-server" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/sql-server.jpg" alt="SQL Server" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://www.oracle.com/database/technologies/appdev/plsql.html" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/oracle-pl-sql.jpg" alt="Oracle PL/SQL" loading="lazy">
-        </a>
-      </div>
-
-      <!-- GIS / Tools -->
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://qgis.org/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/qgis.jpg" alt="QGIS" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://geoserver.org/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/geoserver.jpg" alt="GeoServer" loading="lazy">
-        </a>
-      </div>
-
-      <!-- Cloud / Mobile -->
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/aws.jpg" alt="Amazon Web Services (AWS)" loading="lazy">
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-        <a class="tech-card" href="https://developer.android.com/" target="_blank" rel="noopener noreferrer">
-          <img src="img/logos/android.jpg" alt="Android" loading="lazy">
-        </a>
-      </div>
-
-    </div>
-  </div>
-
-
-
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- Portfolio item 1 modal popup-->
-<div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="close-modal" data-bs-dismiss="modal" aria-label="Cerrar">
-        <img src="assets/img/close-icon.svg" alt="Cerrar modal" />
-      </div>
-
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-9">
-            <div class="modal-body text-center">
-              <h2 class="text-uppercase">GIS Servidor (Nube / Dedicado)</h2>
-              <p class="item-intro text-muted">
-                Implementación de infraestructura GIS para publicación de servicios, visores web y gestión de datos geoespaciales.
-              </p>
-
-              <img class="img-fluid d-block mx-auto mb-4" src="assets/img/portfolio/1.jpg" alt="Infraestructura GIS en nube o dedicado" />
-
-              <p>
-                Diseño e implementación de servidores GIS en entornos cloud o dedicados, orientados a rendimiento,
-                disponibilidad y escalabilidad. La solución puede desplegarse sobre Linux (Ubuntu) o Windows Server,
-                integrando componentes para publicación de mapas y consumo de datos por aplicaciones Web GIS.
-              </p>
-
-              <ul class="list-inline">
-                <li><strong>Cliente:</strong> Presentación / Demo</li>
-                <li><strong>Implementación:</strong> Infraestructura GIS</li>
-                <li><strong>Stack:</strong> Docker · Tomcat · Oracle XE · Linux/Windows Server</li>
-                <li><strong>Acceso:</strong> Controlado (demo en reunión)</li>
-              </ul>
-
-              <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
-                <i class="fas fa-xmark me-2"></i> Cerrar
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- Portfolio item 2 modal popup-->
-<div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="close-modal" data-bs-dismiss="modal" aria-label="Cerrar">
-        <img src="assets/img/close-icon.svg" alt="Cerrar modal" />
-      </div>
-
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-9">
-            <div class="modal-body text-center">
-              <h2 class="text-uppercase">Encuesta Georreferenciada Offline</h2>
-              <p class="item-intro text-muted">
-                Captura de datos en campo con QField (QGIS), sincronización y control de calidad de la información.
-              </p>
-
-              <img class="img-fluid d-block mx-auto mb-4" src="assets/img/portfolio/2.jpg" alt="Trabajo de campo con QField" />
-
-              <p>
-                Implementación de flujos de levantamiento en campo para inventarios, replanteo y encuestas georreferenciadas.
-                Permite trabajar offline, registrar atributos y geometrías, y luego sincronizar los datos a QGIS para
-                validación y publicación.
-              </p>
-
-              <ul class="list-inline">
-                <li><strong>Cliente:</strong> Capacitación / Implementación</li>
-                <li><strong>Categoría:</strong> GIS Móvil / Levantamiento en campo</li>
-                <li><strong>Herramientas:</strong> QGIS · QField · Formularios</li>
-              </ul>
-
-              <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
-                <i class="fas fa-xmark me-2"></i> Cerrar
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- Portfolio item 3 modal popup (Fibra óptica) -->
-<div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="close-modal" data-bs-dismiss="modal" aria-label="Cerrar">
-        <img src="assets/img/close-icon.svg" alt="Cerrar modal" />
-      </div>
-
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-9">
-            <div class="modal-body text-center">
-              <h2 class="text-uppercase">Tendido de Fibra Óptica</h2>
-              <p class="item-intro text-muted">
-                Visualización y control del recorrido de red (canalizado, cámaras, postes) con panel y filtros operativos.
-              </p>
-
-              <img class="img-fluid d-block mx-auto mb-4" src="assets/img/portfolio/3.jpg" alt="Visor de fibra óptica" />
-
-              <p>
-                Desarrollo de un visor GIS para el seguimiento del tendido de fibra óptica, mostrando el recorrido de la red
-                por canalizado, cámaras y postes. Incluye un panel de control con filtros por estado
-                (proyectado / en ejecución / terminado) para apoyar la gestión y supervisión de avance.
-              </p>
-
-              <ul class="list-inline">
-                <li><strong>Cliente:</strong> Presentación</li>
-                <li><strong>Categoría:</strong> Telecomunicaciones</li>
-                <li><strong>Enfoque:</strong> Control de avance · Inventario georreferenciado</li>
-              </ul>
-
-              <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
-                <i class="fas fa-xmark me-2"></i> Cerrar
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- Portfolio item 4 modal popup (Postes) -->
-<div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="close-modal" data-bs-dismiss="modal" aria-label="Cerrar">
-        <img src="assets/img/close-icon.svg" alt="Cerrar modal" />
-      </div>
-
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-9">
-            <div class="modal-body text-center">
-              <h2 class="text-uppercase">Postes para Fibra Óptica</h2>
-              <p class="item-intro text-muted">
-                Planificación y soporte GIS para instalación de postes y despliegue de red.
-              </p>
-
-              <img class="img-fluid d-block mx-auto mb-4" src="assets/img/portfolio/4.jpg" alt="Postes para fibra óptica" />
-
-              <p>
-                Soporte GIS para la instalación de postes destinados al tendido de fibra óptica.
-                Incluye análisis espacial, coordinación de permisos y documentación, asegurando trazabilidad
-                y consistencia de la información del proyecto.
-              </p>
-
-              <ul class="list-inline">
-                <li><strong>Cliente:</strong> Presentación</li>
-                <li><strong>Categoría:</strong> Telecomunicaciones</li>
-                <li><strong>Enfoque:</strong> Gestión territorial · Permisos · Inventario</li>
-              </ul>
-
-              <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
-                <i class="fas fa-xmark me-2"></i> Cerrar
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- Portfolio item 5 modal popup (API Catastral) -->
-<div class="portfolio-modal modal fade" id="portfolioModal5" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="close-modal" data-bs-dismiss="modal" aria-label="Cerrar">
-        <img src="assets/img/close-icon.svg" alt="Cerrar modal" />
-      </div>
-
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-9">
-            <div class="modal-body text-center">
-              <h2 class="text-uppercase">API Catastral</h2>
-              <p class="item-intro text-muted">
-                Servicios backend para interoperabilidad GIS y exportación de datos en formatos estándar.
-              </p>
-
-              <img class="img-fluid d-block mx-auto mb-4" src="assets/img/portfolio/api.jpg" alt="API Catastral documentada con Swagger" />
-
-              <p>
-                Implementación de una API orientada a procesos catastrales para generar y entregar paquetes
-                de datos geoespaciales listos para análisis y publicación en plataformas GIS. Soporta exportación
-                incremental y control de ejecución mediante auditoría/bitácora.
-              </p>
-
-              <p>
-                La documentación se gestiona mediante OpenAPI/Swagger, e incluye endpoints de verificación
-                (health checks) para asegurar la estabilidad operativa y la conectividad con bases de datos.
-              </p>
-
-              <ul class="list-inline">
-                <li><strong>Formatos:</strong> GeoPackage · GeoJSON</li>
-                <li><strong>Documentación:</strong> OpenAPI / Swagger</li>
-                <li><strong>Base de datos:</strong> Oracle · PostgreSQL</li>
-                <li><strong>Funciones:</strong> Exportación incremental · Auditoría · Health checks</li>
-                <li><strong>Acceso:</strong> Demo técnica disponible en reunión (acceso controlado)</li>
-              </ul>
-
-              <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
-                <i class="fas fa-xmark me-2"></i> Cerrar
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- Portfolio item 6 modal popup (GeoServer) -->
-<div class="portfolio-modal modal fade" id="portfolioModal6" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="close-modal" data-bs-dismiss="modal" aria-label="Cerrar">
-        <img src="assets/img/close-icon.svg" alt="Cerrar modal" />
-      </div>
-
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-9">
-            <div class="modal-body text-center">
-              <h2 class="text-uppercase">GeoServer (Demo)</h2>
-              <p class="item-intro text-muted">
-                Publicación de servicios OGC (WMS/WFS) para consumo en visores, apps y plataformas GIS.
-              </p>
-
-              <img class="img-fluid d-block mx-auto mb-4" src="assets/img/portfolio/geoserver.jpg" alt="GeoServer demo y servicios OGC" />
-
-              <p>
-                Configuración y publicación de capas geoespaciales mediante GeoServer, habilitando servicios OGC
-                para interoperabilidad (WMS/WFS). Incluye administración de fuentes de datos, estilos (SLD)
-                y soporte para consumo desde MapStore, QGIS y aplicaciones web.
-              </p>
-
-              <ul class="list-inline">
-                <li><strong>Servicios:</strong> WMS · WFS</li>
-                <li><strong>Categoría:</strong> Servicios OGC / Publicación GIS</li>
-                <li><strong>Acceso:</strong> Demo disponible (según disponibilidad)</li>
-              </ul>
-
-              <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
-                <i class="fas fa-xmark me-2"></i> Cerrar
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        <!-- Bootstrap core JS-->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
-   
-    </body>
-</html>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a><div class="rail" aria-hidden="true"><span class="rail-fill" id="railFill"></span></div>
+
+
+<header><div class="nav"><a class="brand" href="#inicio"><span class="logo">JC</span><span>Josue Chiara</span></a><nav class="links" aria-label="Navegación principal"><a href="#perfil">Sobre mí</a><a href="#geomatica">Geomática</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#tecnologias">Tecnologías</a><a href="#habilidades">Habilidades</a><a href="#formacion">Educación</a><a href="#contacto">Contacto</a></nav><div class="nav-right"><button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar a tema claro">☼</button><button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button></div></div></header>
+<main id="contenido"><section class="hero" id="inicio"><div class="wrap"><div class="hero-top"><h1 class="hero-name"><span>Josue Alexander</span><span>Chiara Linares</span></h1><div class="hero-right"><h2 class="role">Desarrollador GIS y Automatización Geoespacial</h2><div class="stackline">WebGIS · MapStore / React · .NET · ETL · Python · PostgreSQL/PostGIS · GeoServer · ArcGIS Server</div><div class="meta"><span class="meta-location"><span class="pin">⌖</span>Lima, Perú</span><span class="meta-sep">•</span><span class="meta-note"><span class="gold-dot"></span>Experiencia desde 2014</span></div><div class="actions"><a class="btn primary" href="#proyectos">Ver proyectos ↓</a><a class="btn" href="#contacto">Contactar ↗</a><a class="btn linkedin-btn" href="https://www.linkedin.com/in/josue-alexander-chiara-linares-6b4b30160/" aria-label="LinkedIn" target="_blank" rel="noopener">in</a></div></div></div>
+<div class="pipeline-wrap"><div class="pipeline"><div class="pipeline-inner"><div class="stage-labels"><span>Fuentes</span><span>Integración</span><span>Almacenamiento</span><span>Servicios</span><span>Visualización</span></div><div class="flow"><div class="sources"><div class="node"><span class="node-icon">▤</span><span><b>Oracle</b><small>Datos catastrales</small></span></div><div class="node"><span class="node-icon">⌁</span><span><b>APIs y capas</b><small>Fuentes espaciales</small></span></div><div class="node"><span class="node-icon">⌖</span><span><b>Levantamientos</b><small>Información GIS</small></span></div></div><span class="flow-arrow">⟶</span><div class="node accent"><span class="node-icon">⌘</span><span><b>.NET · ETL · Python</b><small>Integración, reglas y validación</small></span></div><span class="flow-arrow">⟶</span><div class="node"><span class="node-icon">▥</span><span><b>PostgreSQL</b><small>PostGIS · base espacial</small></span></div><span class="flow-arrow">⟶</span><div class="node"><span class="node-icon">◉</span><span><b>GeoServer</b><small>WMS · WFS · ArcGIS Server</small></span></div><span class="flow-arrow">⟶</span><div class="node"><span class="node-icon">▧</span><span><b>MapStore / React</b><small>ArcGIS · Dashboards</small></span></div></div><div class="decision" style="margin:10px 0 0 83%;"><span class="decision-ring"></span>Gestión institucional</div><p class="pipeline-note">Diagrama conceptual del stack de trabajo; cada proyecto utiliza una arquitectura propia.</p></div></div></div></section>
+
+
+<section class="section" id="perfil"><div class="wrap"><div class="section-head"><div><span class="kicker">Sobre mí</span><h2 class="section-title">Sistemas, datos<br>y territorio.</h2></div><p class="section-intro">Bachiller en Ingeniería de Sistemas e Informática y Profesional Técnico en Geomática. Más de diez años en desarrollo web, integración de aplicaciones, bases de datos y soluciones WebGIS.</p></div><div class="about-grid"><figure class="portrait-photo"><img src="assets/img/foto-josue.jpg" alt="Josue Alexander Chiara Linares"></figure><p class="about-copy">Mi especialidad está en construir las piezas que hacen funcionar un sistema GIS: <strong>frontend WebGIS, backend y servicios geoespaciales, bases de datos e integración de información.</strong> He trabajado en sistemas de drenaje pluvial, gestión catastral, plataformas municipales y soporte operativo.<br><br>En los proyectos recientes integré MapStore/React, GeoServer, ArcGIS Server, PostgreSQL/PostGIS, Oracle, componentes .NET, Python y APIs. También exploré la integración de Claude AI con QGIS mediante MCP y PyQGIS.</p><div class="facts"><div class="fact"><small>Enfoque</small><b>WebGIS institucional e integración</b></div><div class="fact"><small>Experiencia</small><b>GIS desde 2014</b></div><div class="fact"><small>Formación universitaria</small><b>Sistemas e Informática · UTP</b></div><div class="fact"><small>Formación técnica</small><b>Geomática · SENCICO</b></div><div class="fact"><small>Ubicación</small><b>Lima, Perú</b></div><div class="fact"><small>Idioma adicional</small><b>Inglés A2 MCER</b></div></div></div><div class="value-grid"><article class="value"><div class="num">01 · DESARROLLO</div><h3>Frontend y WebGIS</h3><p>MapStore con React, visores cartográficos y dashboards con ArcGIS.</p></article><article class="value"><div class="num">02 · DATOS</div><h3>Backend e integración</h3><p>ETL, APIs y bases PostgreSQL/PostGIS con migración desde Oracle.</p></article><article class="value"><div class="num">03 · OPERACIÓN</div><h3>Servicios en producción</h3><p>GeoServer, ArcGIS Server, monitoreo, respaldos y soporte técnico.</p></article></div></div></section>
+<section class="section geomatics" id="geomatica"><div class="wrap"><div class="section-head"><div><span class="kicker">Geomática en práctica</span><h2 class="section-title">Mapas, campo<br>y territorio.</h2></div><p class="section-intro">Una muestra visual del trabajo con cartografía, captura de datos, infraestructura y publicación de soluciones GIS.</p></div><div class="map-gallery">
+<article class="map-card"><a class="map-image" href="assets/img/catastro-sectorizacion.jpg" target="_blank" rel="noopener" aria-label="Abrir mapa de sectorización catastral"><img src="assets/img/catastro-sectorizacion.jpg" alt="Mapa de sectorización urbana y manzanas catastrales" loading="lazy"></a><div class="map-card-body"><span class="map-kind">Catastro · Cartografía</span><h3>Sectorización urbana</h3><p>Organización cartográfica de sectores y manzanas para la gestión territorial.</p></div></article>
+<article class="map-card"><a class="map-image" href="assets/img/qfield-campo.jpg" target="_blank" rel="noopener" aria-label="Abrir muestra de captura de campo en QField"><img src="assets/img/qfield-campo.jpg" alt="Edición de geometría en un proyecto móvil de QField" loading="lazy"></a><div class="map-card-body"><span class="map-kind">Geomática · Campo</span><h3>Captura con QField</h3><p>Edición de geometrías y atributos para levantamientos y trabajo de campo.</p></div></article>
+<article class="map-card"><a class="map-image" href="assets/img/red-infraestructura.jpg" target="_blank" rel="noopener" aria-label="Abrir mapa de red de infraestructura"><img src="assets/img/red-infraestructura.jpg" alt="Mapa de Lima con trazos y puntos de infraestructura urbana" loading="lazy"></a><div class="map-card-body"><span class="map-kind">Infraestructura · GIS</span><h3>Redes urbanas</h3><p>Representación y seguimiento espacial de tramos y elementos de infraestructura.</p></div></article>
+<article class="map-card"><a class="map-image" href="assets/img/ciclovias-dashboard.jpg" target="_blank" rel="noopener" aria-label="Abrir dashboard de ciclovías"><img src="assets/img/ciclovias-dashboard.jpg" alt="Dashboard GIS de ciclovías con mapa de Lima y gráfico por distrito" loading="lazy"></a><div class="map-card-body"><span class="map-kind">Análisis territorial · Dashboards</span><h3>Ciclovías de Lima</h3><p>Mapa y panel de seguimiento de ciclovías existentes, en ejecución y proyectadas.</p></div></article>
+<article class="map-card"><a class="map-image" href="assets/img/avance-redes.jpg" target="_blank" rel="noopener" aria-label="Abrir dashboard de avance de redes"><img src="assets/img/avance-redes.jpg" alt="Dashboard de avance de canalización y tendido sobre el mapa urbano" loading="lazy"></a><div class="map-card-body"><span class="map-kind">Infraestructura · Indicadores</span><h3>Seguimiento de redes</h3><p>Visualización geográfica de tramos, estados y avances de infraestructura.</p></div></article>
+<article class="map-card"><div class="map-pair"><a href="assets/img/geoserver-capas.jpg" target="_blank" rel="noopener" aria-label="Abrir vista de capas GeoServer"><img src="assets/img/geoserver-capas.jpg" alt="Publicación de capas geoespaciales en GeoServer" loading="lazy"></a><a href="assets/img/api-catastro.jpg" target="_blank" rel="noopener" aria-label="Abrir documentación de API catastral"><img src="assets/img/api-catastro.jpg" alt="Documentación Swagger de API catastral" loading="lazy"></a></div><div class="map-card-body"><span class="map-kind">Servicios · Interoperabilidad</span><h3>Publicación e integración GIS</h3><p>Capas en GeoServer y API catastral para consultar y compartir información espacial.</p></div></article>
+</div><div class="video-feature"><div class="video-frame"><video controls preload="metadata" playsinline aria-label="Demostración de QGIS integrado mediante MCP"><source src="assets/video/mcp-qgis.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></div><div class="video-copy"><span class="kicker">Demostración</span><h3>QGIS + MCP</h3><p>Un vistazo al flujo de integración entre QGIS y herramientas de inteligencia artificial para apoyar tareas geoespaciales.</p><span class="video-hint">Presiona reproducir para ver el video</span></div></div></div></section><section class="section projects" id="proyectos"><div class="wrap"><div class="section-head"><div><span class="kicker">Proyectos profesionales</span><h2 class="section-title">Qué desarrollé y<br>cómo se integra.</h2></div><p class="section-intro">Responsabilidades y componentes descritos en mis constancias y experiencia. Los diagramas son propios y no muestran interfaces ni datos de clientes.</p></div><div class="project-list">
+
+
+<article class="project"><div class="project-body"><div class="project-label">01 · Sistema de Información de Drenaje Pluvial Sostenible · SIDPS</div><h3>WebGIS para drenaje pluvial urbano</h3><p class="project-sub">Nippon Koei LAC · Municipalidad Provincial de Huamanga · etapas 2024–2026</p><p>Desarrollo e implementación de una plataforma para consulta, análisis y seguimiento de infraestructura de drenaje pluvial urbano.</p><ul><li>Configuré el frontend MapStore basado en React para consulta y navegación cartográfica.</li><li>Integré el frontend con GeoServer y PostgreSQL/PostGIS; configuré fuentes, capas y consultas espaciales.</li><li>Publiqué y validé servicios WMS/WFS; realicé pruebas funcionales e integración con los procesos municipales.</li><li>Participé en el despliegue de una etapa en Windows, documentación y soporte a usuarios.</li></ul><div class="tags"><span>MapStore</span><span>React</span><span>GeoServer</span><span>PostGIS</span><span>ArcGIS Server</span><span>Windows</span></div></div><div class="project-art"><svg viewBox="0 0 440 255" role="img" aria-label="Diagrama SIDPS: MapStore conectado a GeoServer y PostgreSQL PostGIS"><defs><linearGradient id="a1"><stop stop-color="#37c6ce"/><stop offset="1" stop-color="#78aeca"/></linearGradient></defs><g stroke="#2c4561" opacity=".7"><path d="M10 35H430M10 75H430M10 115H430M10 155H430M10 195H430M60 15V225M120 15V225M180 15V225M240 15V225M300 15V225M360 15V225M420 15V225"/></g><rect x="16" y="54" width="118" height="128" rx="9" fill="#162b43" stroke="#45617b"/><rect x="161" y="54" width="118" height="128" rx="9" fill="#162b43" stroke="#45617b"/><rect x="306" y="54" width="118" height="128" rx="9" fill="#162b43" stroke="#45617b"/><path d="M134 117h27m118 0h27" stroke="url(#a1)" stroke-width="2"/><path d="m153 111 8 6-8 6m111-12 8 6-8 6" fill="none" stroke="#66d9da" stroke-width="2"/><g font-family="Arial,sans-serif"><text x="29" y="83" fill="#52d0d5" font-size="8" font-weight="700">FRONTEND · REACT</text><text x="29" y="111" fill="#f0f4f8" font-size="14" font-weight="700">MapStore</text><text x="29" y="131" fill="#a8b8c7" font-size="9">Consulta GIS</text><text x="29" y="161" fill="#778fa7" font-size="7">CAPAS · MAPAS</text><text x="174" y="83" fill="#52d0d5" font-size="8" font-weight="700">SERVICIOS</text><text x="174" y="111" fill="#f0f4f8" font-size="13" font-weight="700">GeoServer</text><text x="174" y="131" fill="#a8b8c7" font-size="9">WMS · WFS</text><text x="174" y="161" fill="#778fa7" font-size="7">PUBLICAR · CONSUMIR</text><text x="319" y="83" fill="#52d0d5" font-size="8" font-weight="700">DATOS ESPACIALES</text><text x="319" y="111" fill="#f0f4f8" font-size="12" font-weight="700">PostgreSQL</text><text x="319" y="131" fill="#a8b8c7" font-size="9">PostGIS · capas</text><text x="319" y="161" fill="#778fa7" font-size="7">ENTORNO WINDOWS</text></g><text x="17" y="215" fill="#8297aa" font-family="Arial,sans-serif" font-size="7" letter-spacing=".6">ARQUITECTURA ILUSTRATIVA · SIN DATOS DEL SISTEMA</text></svg><span class="art-caption">Componentes técnicos · esquema conceptual</span></div></article>
+
+
+<article class="project"><div class="project-art"><svg viewBox="0 0 440 250" role="img" aria-label="Flujo SICUN de Oracle a PostgreSQL/PostGIS mediante .NET, ETL y APIs"><defs><linearGradient id="a2"><stop stop-color="#37c6ce"/><stop offset="1" stop-color="#78aeca"/></linearGradient></defs><g stroke="#2c4561"><path d="M10 35H430M10 75H430M10 115H430M10 155H430M10 195H430M60 15V225M120 15V225M180 15V225M240 15V225M300 15V225M360 15V225M420 15V225"/></g><rect x="16" y="72" width="112" height="98" rx="8" fill="#162b43" stroke="#45617b"/><rect x="164" y="72" width="112" height="98" rx="8" fill="#162b43" stroke="#45617b"/><rect x="312" y="72" width="112" height="98" rx="8" fill="#162b43" stroke="#45617b"/><path d="M128 121h36m112 0h36" stroke="url(#a2)" stroke-width="2"/><path d="m156 115 8 6-8 6m107-12 8 6-8 6" fill="none" stroke="#66d9da" stroke-width="2"/><g font-family="Arial,sans-serif" text-anchor="middle"><text x="72" y="99" fill="#52d0d5" font-size="8" font-weight="700">FUENTE</text><text x="72" y="123" fill="#f0f4f8" font-size="14" font-weight="700">Oracle</text><text x="72" y="144" fill="#a8b8c7" font-size="8">Catastro · APIs</text><text x="220" y="99" fill="#52d0d5" font-size="8" font-weight="700">PROCESO</text><text x="220" y="123" fill="#f0f4f8" font-size="12" font-weight="700">.NET · ETL</text><text x="220" y="144" fill="#a8b8c7" font-size="8">Mapeo · validación</text><text x="368" y="99" fill="#52d0d5" font-size="8" font-weight="700">DESTINO</text><text x="368" y="123" fill="#f0f4f8" font-size="12" font-weight="700">PostGIS</text><text x="368" y="144" fill="#a8b8c7" font-size="8">Base SICUN</text></g><text x="18" y="204" fill="#8297aa" font-family="Arial,sans-serif" font-size="7" letter-spacing=".5">EQUIVALENCIAS DE CAMPOS · VPS LINUX</text></svg><span class="art-caption">Flujo ilustrativo · no son datos reales</span></div><div class="project-body"><div class="project-label">02 · Sistema de Información Catastral Urbano Nacional · SICUN</div><h3>Integración de información catastral</h3><p class="project-sub">COFOPRI · Unidad Ejecutora 003 · junio–septiembre 2025</p><p>Consultoría para analizar información catastral gráfica y preparar su migración a la base de datos espacial del SICUN.</p><ul><li>Desarrollé componentes backend en .NET para procesos de integración.</li><li>Implementé ETL desde Oracle: extracción, transformación, mapeo de campos y carga a PostgreSQL/PostGIS.</li><li>Consumí APIs de capas geoespaciales y normalicé estructuras, atributos y geometrías.</li><li>Validé integridad y consistencia de cargas; desplegué componentes en VPS Linux.</li></ul><div class="tags"><span>.NET</span><span>ETL</span><span>Oracle</span><span>PostgreSQL/PostGIS</span><span>APIs</span><span>Linux</span></div></div></article>
+
+
+<article class="project"><div class="project-body"><div class="project-label">03 · Operación y soporte de servicios GIS</div><h3>Continuidad de plataforma WebGIS</h3><p class="project-sub">GrowBy · Consultor externo · julio–octubre 2026</p><p>Soporte técnico especializado para mantener la estabilidad, disponibilidad y operación diaria del ecosistema PostgreSQL y GeoServer.</p><ul><li>Administré bases PostgreSQL/PostGIS: respaldos, tuning, consultas SQL, disponibilidad y monitoreo.</li><li>Publiqué y mantuve servicios de datos geoespaciales en GeoServer, incluyendo capas WMS/WFS.</li><li>Atendí incidencias de infraestructura, plataforma y aplicaciones; revisé conectividad e integración entre frontend, servicios y base espacial.</li><li>Monitoreé rendimiento con Grafana, registré tareas y documenté recomendaciones de mejora.</li></ul><div class="tags"><span>PostgreSQL/PostGIS</span><span>GeoServer</span><span>WMS/WFS</span><span>Grafana</span><span>Soporte GIS</span></div></div><div class="project-art"><svg viewBox="0 0 440 250" role="img" aria-label="Servicios atendidos: PostgreSQL y GeoServer con monitoreo de Grafana"><g stroke="#2c4561"><path d="M10 35H430M10 75H430M10 115H430M10 155H430M10 195H430M60 15V225M120 15V225M180 15V225M240 15V225M300 15V225M360 15V225M420 15V225"/></g><rect x="17" y="72" width="114" height="95" rx="8" fill="#162b43" stroke="#45617b"/><rect x="163" y="72" width="114" height="95" rx="8" fill="#162b43" stroke="#45617b"/><rect x="309" y="72" width="114" height="95" rx="8" fill="#162b43" stroke="#45617b"/><path d="M131 120h32m114 0h32" stroke="#52cbd0" stroke-width="2"/><path d="m157 114 7 6-7 6m139-12 7 6-7 6" fill="none" stroke="#66d9da" stroke-width="2"/><g font-family="Arial,sans-serif" text-anchor="middle"><text x="74" y="99" fill="#52d0d5" font-size="8" font-weight="700">APLICACIONES</text><text x="74" y="123" fill="#f0f4f8" font-size="13" font-weight="700">WebGIS</text><text x="74" y="144" fill="#a8b8c7" font-size="8">Disponibilidad</text><text x="220" y="99" fill="#52d0d5" font-size="8" font-weight="700">SERVICIOS Y DATOS</text><text x="220" y="123" fill="#f0f4f8" font-size="12" font-weight="700">GeoServer</text><text x="220" y="144" fill="#a8b8c7" font-size="8">PostgreSQL · WMS/WFS</text><text x="366" y="99" fill="#52d0d5" font-size="8" font-weight="700">OBSERVABILIDAD</text><text x="366" y="123" fill="#f0f4f8" font-size="13" font-weight="700">Grafana</text><text x="366" y="144" fill="#a8b8c7" font-size="8">Alertas · seguimiento</text></g><text x="18" y="204" fill="#8297aa" font-family="Arial,sans-serif" font-size="7" letter-spacing=".5">ESQUEMA CONCEPTUAL · SIN MÉTRICAS REALES</text></svg><span class="art-caption">Componentes de operación · ilustración</span></div></article>
+
+
+<div class="archive"><h3>Otros proyectos y etapas</h3><div class="archive-grid"><div class="archive-item"><b>Municipalidad Distrital de Kimbiri · 2023</b><span>WebGIS institucional · GeoServer · MapStore · WMS/WFS/WCS</span></div><div class="archive-item"><b>Instituto Catastral de Lima · 2020–2023</b><span>Geodatabase · ArcGIS Server · SQL Server · SIT · Python</span></div><div class="archive-item"><b>GIS y geomática · 2014–2020</b><span>Cartografía · gestión municipal · geomarketing · telecomunicaciones</span></div></div></div>
+</div></div></section>
+<section class="section" id="experiencia"><div class="wrap"><div class="section-head"><div><span class="kicker">Experiencia laboral</span><h2 class="section-title">Trayectoria y responsabilidades.</h2></div><p class="section-intro">Las etapas más recientes se muestran con mayor detalle; el recorrido anterior recoge experiencia en instituciones públicas y proyectos privados.</p></div><div class="experience-list">
+<div class="exp"><div class="exp-date">Julio–octubre 2026</div><div><div class="exp-company">GrowBy · Consultor externo</div><div class="exp-title">Especialista GIS</div></div><ul><li>Soporte de aplicaciones WebGIS y componentes del ecosistema PostgreSQL/GeoServer.</li><li>Administración de bases, respaldos, tuning, monitoreo y atención de incidencias.</li><li>Publicación de WMS/WFS y seguimiento operativo con Grafana.</li></ul></div>
+<div class="exp"><div class="exp-date">Noviembre 2025–enero 2026</div><div><div class="exp-company">Nippon Koei LAC · Huamanga</div><div class="exp-title">Consultor GIS · SIDPS</div></div><ul><li>Implementación y puesta en operación del SIDPS en Windows.</li><li>Configuración de datos, capas geográficas, MapStore y servicios GeoServer.</li><li>Integración con procesos municipales, pruebas y validación funcional.</li></ul></div>
+
+
+<div class="exp"><div class="exp-date">Junio–septiembre 2025</div><div><div class="exp-company">COFOPRI · Unidad Ejecutora 003</div><div class="exp-title">Analista GIS · SICUN</div></div><ul><li>Análisis de información catastral gráfica y bases cartográficas municipales.</li><li>Equivalencias de campos y reglas de transformación para la migración al SICUN.</li><li>Validación de cargas ETL por integridad, atributos y geometrías.</li></ul></div>
+<div class="exp"><div class="exp-date">Enero 2024–abril 2025 · varias etapas</div><div><div class="exp-company">Consorcio Drenaje Pluvial Urbano · Nippon Koei LAC</div><div class="exp-title">Desarrollador / Consultor GIS</div></div><ul><li>Diseño e integración de frontend, servicios backend y bases espaciales.</li><li>MapStore/React, GeoServer, PostgreSQL/PostGIS, ArcGIS Server y Dashboards.</li><li>Pruebas de comunicación, documentación técnica y capacitación a usuarios.</li></ul></div>
+<div class="exp"><div class="exp-date">Marzo–mayo 2023</div><div><div class="exp-company">Municipalidad Distrital de Kimbiri</div><div class="exp-title">Especialista / Desarrollador GIS</div></div><ul><li>Implementación WebGIS para consulta y publicación de información territorial.</li><li>MapStore, GeoServer, administración de bases espaciales y servicios WMS/WFS/WCS.</li><li>Automatización, soporte operativo y adopción de la plataforma.</li></ul></div>
+<div class="exp"><div class="exp-date">Marzo 2020–enero 2023</div><div><div class="exp-company">Instituto Catastral de Lima</div><div class="exp-title">Desarrollo Web, servicios y bases de datos</div></div><ul><li>Geodatabase corporativa, ArcGIS Server, SQL Server y Sistema de Información Territorial.</li><li>Aplicaciones web para consulta de información territorial.</li><li>Automatización de procesos GIS con ModelBuilder y Python.</li></ul></div>
+<div class="exp"><div class="exp-date">2014–2020</div><div><div class="exp-company">Experiencia municipal y privada</div><div class="exp-title">GIS · Geomática · CAD · Geomarketing</div></div><ul><li>Edición y revisión cartográfica desde 2014; análisis territorial y GIS municipal.</li><li>Geomarketing y geoestadística para gestión urbana y seguridad ciudadana.</li><li>Análisis CAD y georreferenciación de infraestructura de telecomunicaciones.</li></ul></div>
+</div></div></section>
+
+
+<section class="section" id="tecnologias"><div class="wrap"><div class="section-head"><div><span class="kicker">Tecnologías</span><h2 class="section-title">Herramientas por especialidad.</h2></div><p class="section-intro">Filtra por área para ver el stack relacionado con cada parte del trabajo.</p></div><div class="filters" role="group" aria-label="Filtrar tecnologías"><button class="filter active" data-filter="all">Todas</button><button class="filter" data-filter="web">WebGIS</button><button class="filter" data-filter="data">Datos e integración</button><button class="filter" data-filter="geo">GIS y geomática</button><button class="filter" data-filter="ops">Operación</button></div><div class="tech-grid">
+<article class="tech-group" data-kind="web"><h3>WebGIS y frontend</h3><div class="tech-tags"><span>MapStore</span><span>React</span><span>ArcGIS API for JavaScript</span><span>Web AppBuilder</span><span>ArcGIS Dashboards</span></div></article>
+<article class="tech-group" data-kind="data"><h3>Backend e integración</h3><div class="tech-tags"><span>.NET</span><span>Python</span><span>ETL</span><span>APIs</span><span>Mapeo de campos</span></div></article>
+<article class="tech-group" data-kind="data"><h3>Bases de datos</h3><div class="tech-tags"><span>PostgreSQL</span><span>PostGIS</span><span>Oracle</span><span>SQL Server</span></div></article>
+<article class="tech-group" data-kind="geo"><h3>Servicios y plataformas GIS</h3><div class="tech-tags"><span>GeoServer</span><span>ArcGIS Server</span><span>ArcGIS Online</span><span>WMS</span><span>WFS</span><span>WCS</span></div></article>
+<article class="tech-group" data-kind="geo"><h3>Geomática y automatización</h3><div class="tech-tags"><span>QGIS</span><span>PyQGIS</span><span>QField</span><span>ModelBuilder</span><span>Geoprocesamiento</span></div></article>
+<article class="tech-group" data-kind="ops"><h3>Infraestructura y observabilidad</h3><div class="tech-tags"><span>Windows</span><span>VPS Linux</span><span>Ubuntu</span><span>Grafana</span><span>Docker</span><span>Tomcat</span></div></article>
+<article class="tech-group" data-kind="ops"><h3>Calidad y operación</h3><div class="tech-tags"><span>Pruebas UAT</span><span>Validación ETL</span><span>Respaldos</span><span>Monitoreo</span><span>Documentación</span></div></article>
+<article class="tech-group" data-kind="geo"><h3>IA aplicada a GIS</h3><div class="tech-tags"><span>Claude AI</span><span>MCP</span><span>QGIS</span><span>PyQGIS</span></div></article>
+</div></div></section>
+<section class="section" id="habilidades"><div class="wrap"><div class="section-head"><div><span class="kicker">Habilidades</span><h2 class="section-title">Capacidades que aplico.</h2></div><p class="section-intro">Experiencia práctica a lo largo del ciclo de desarrollo y operación geoespacial.</p></div><div class="skills-grid"><article class="skill"><h3>Análisis de arquitectura GIS</h3><p>Evaluación de frontend, servicios, bases de datos e infraestructura según necesidades institucionales.</p></article><article class="skill"><h3>Diseño de datos espaciales</h3><p>Modelos, relaciones, diccionarios de datos y estructuras para interoperabilidad.</p></article><article class="skill"><h3>ETL e integración de APIs</h3><p>Extracción, transformación, mapeo, consumo de servicios y control de calidad.</p></article><article class="skill"><h3>Implementación WebGIS</h3><p>Configuración de visores, publicación de servicios y pruebas de operación.</p></article><article class="skill"><h3>Soporte y monitoreo</h3><p>Incidencias, rendimiento, respaldos, disponibilidad y Grafana.</p></article><article class="skill"><h3>Documentación y capacitación</h3><p>Manuales técnicos, capacitación y transferencia a usuarios institucionales.</p></article></div></div></section>
+
+
+<section class="section" id="formacion"><div class="wrap"><div class="section-head"><div><span class="kicker">Educación</span><h2 class="section-title">Formación universitaria y técnica.</h2></div><p class="section-intro">Una base académica que une desarrollo de software con geomática y tecnologías geoespaciales.</p></div><div class="education-grid"><article class="edu"><div class="edu-year">2026</div><div><h3>Bachiller en Ingeniería de Sistemas e Informática</h3><p>Universidad Tecnológica del Perú · Tesis sustentada y aprobada.</p></div></article><article class="edu"><div class="edu-year">2023</div><div><h3>Profesional Técnico en Geomática</h3><p>SENCICO · Título profesional técnico.</p></div></article></div><div class="cert-list"><span>GeoServer y servicios web · 2022</span><span>GIS II · 2023</span><span>QGIS II · 2023</span><span>Python · 2023</span><span>PostgreSQL · 2023</span><span>ArcGIS JavaScript API · 2020</span><span>Desarrollo de aplicaciones móviles · 2025</span><span>Inglés A2 MCER</span></div></div></section>
+<section class="contact" id="contacto"><div class="wrap contact-row"><div><span class="kicker">Contacto</span><h2 class="section-title">Conversemos.</h2><p>Desarrollo de sistemas GIS, WebGIS e integración geoespacial.</p></div><div class="contact-actions"><a class="btn primary" href="mailto:josue.chiara@gmail.com">Correo ↗</a><a class="btn" href="https://www.linkedin.com/in/josue-alexander-chiara-linares-6b4b30160/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://wa.me/51902598250" target="_blank" rel="noopener">WhatsApp ↗</a></div></div></section>
+<section class="section metrics-section" id="metricas"><div class="wrap"><div class="metrics-panel"><div class="metrics-heading"><div><span class="kicker">Analítica web</span><h2>Métricas del sitio</h2><p>Seguimiento de usuarios y visitas del portafolio.</p></div><span class="metrics-status"><i aria-hidden="true"></i> Aún sin datos</span></div><div class="metrics-overview"><article class="metric-tile"><span>Usuarios únicos</span><strong>—</strong><small>Se mostrará al activar la medición</small></article><article class="metric-tile"><span>Visitas totales</span><strong>—</strong><small>Conteo real después de publicar</small></article><article class="metric-tile"><span>Visitas · últimos 30 días</span><strong>—</strong><small>Se actualizará con datos reales</small></article></div><div class="metrics-visuals"><div class="metric-chart"><h3 class="metric-visual-heading">Visitas por día <span>Últimos 30 días</span></h3><div class="chart-empty"><p>El gráfico aparecerá cuando el sitio esté publicado y conectado a la analítica.</p></div></div><div class="metric-languages"><h3 class="metric-visual-heading">Visitas por idioma</h3><div class="language-row"><span>Español</span><b>—</b></div><div class="language-track" aria-hidden="true"><span></span></div><div class="language-row"><span>Inglés</span><b>—</b></div><div class="language-track" aria-hidden="true"><span></span></div></div></div><details class="metric-details"><summary>Ver datos por día en una tabla</summary><table class="metrics-table"><thead><tr><th scope="col">Día</th><th scope="col">Visitas</th></tr></thead><tbody><tr><td class="empty-row" colspan="2">Aún no hay datos recopilados.</td></tr></tbody></table></details><div class="metrics-note">Las cifras empezarán a registrarse cuando se conecte una herramienta de analítica y se publique este portafolio. No se muestran datos de demostración.</div></div></div></section>
+</main><footer><div class="wrap footer-row"><span><b>Josue Alexander Chiara Linares</b> · Desarrollo de Sistemas GIS</span><span>Lima, Perú · <a href="#inicio">Volver arriba ↑</a></span></div></footer>
+<button class="to-top" id="toTop" type="button" aria-label="Volver arriba" title="Volver arriba">↑</button>
+<script>
+const menu=document.getElementById('menuBtn'),nav=document.querySelector('.links'),theme=document.getElementById('themeBtn'),fill=document.getElementById('railFill');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');menu.textContent=open?'×':'☰'});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menú');menu.textContent='☰'}});
+theme.addEventListener('click',()=>{const light=document.documentElement.dataset.theme!=='light';if(light){document.documentElement.dataset.theme='light';theme.textContent='☾';theme.setAttribute('aria-label','Cambiar a tema oscuro')}else{delete document.documentElement.dataset.theme;theme.textContent='☼';theme.setAttribute('aria-label','Cambiar a tema claro')}});
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const value=btn.dataset.filter;document.querySelectorAll('.tech-group').forEach(card=>card.hidden=value!=='all'&&card.dataset-kind!==value)}));
+const topBtn=document.getElementById('toTop');topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const sections=[...document.querySelectorAll('main section[id]')],links=[...nav.querySelectorAll('a[href^="#"]')];
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&!reduceMotion){document.documentElement.classList.add('has-motion');const targets=document.querySelectorAll('.section-head,.about-grid,.value,.project,.pipeline,.map-card,.video-feature,.tech-group,.skill,.edu,.portrait-photo,.contact-row,.metrics-panel');const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});targets.forEach(el=>{el.classList.add('reveal');revealObserver.observe(el)})}
+function updatePage(){const max=document.documentElement.scrollHeight-innerHeight;fill.style.height=(max?Math.min(100,scrollY/max*100):0)+'%';topBtn.classList.toggle('visible',scrollY>520);let active=sections[0];for(const section of sections){if(section.getBoundingClientRect().top<=innerHeight*.42)active=section}links.forEach(link=>{const current=link.getAttribute('href')==='#'+active.id;link.classList.toggle('current',current);if(current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})}addEventListener('scroll',()=>requestAnimationFrame(updatePage),{passive:true});updatePage();
+</script></body></html>
